@@ -8,15 +8,16 @@ A static, browser-based calendar that shows your upcoming scheduled YouTube vide
 
 ## Features
 
-- **Multi-channel Google Sign-In:** Add one or more YouTube channels using read-only OAuth (`youtube.readonly`).
-- **Scheduled videos only:** Filters out already-published videos and displays only future `publishAt` entries.
+- **Multi-channel Google Sign-In:** Add one or more YouTube channels with read-only OAuth (`youtube.readonly`).
+- **Scheduled videos only:** Shows only videos with a future `publishAt` date.
 - **Month, week, and list views:** Powered by FullCalendar (pinned with Subresource Integrity), AM/PM times, non-overlapping 30-minute slots, and hover/focus tooltips.
-- **Light & dark theme:** Follows your system setting by default, toggles with 🌙 / ☀️, applies before first paint (`js/theme.js`), and saves your preference in `localStorage`.
-- **Thumbnails & channel colors:** Consistent channel color borders and tints across all views; thumbnails load lazily from `ytimg.com`.
-- **Session restore & Refresh:** Keeps fetched events in `sessionStorage` for the current tab, with a **Refresh** button for updated data.
-- **Click to edit:** Opens each scheduled video directly in `studio.youtube.com`.
-- **Privacy-first:** No backend server, no client secret, access tokens live in memory only, and **Sign out** revokes active tokens and clears session data.
-- **Responsive & accessible:** Opens in list view below `768px`, uses `44px` touch targets on mobile/touch screens, keyboard focus indicators, and live status announcements.
+- **Light & dark theme:** Follows your system setting by default, toggles with crisp SVG moon/sun icons (`js/theme.js`) before first paint, and saves your choice in `localStorage`.
+- **Thumbnails & channel colors:** Distinct colored left border and soft tint per channel across all views; thumbnails load lazily from `ytimg.com`.
+- **Session restore & Refresh:** Keeps fetched events in this tab's `sessionStorage`, with a **Refresh** button to pull fresh data.
+- **Click to edit:** Opens each video directly in `studio.youtube.com`.
+- **Privacy-first:** No backend server, no client secret, access tokens in memory only, and **Sign out** revokes tokens and clears session data.
+- **Responsive & accessible:** Opens in List view below `768px`, uses `44px` touch targets, keyboard focus indicators, and live status messages.
+- **Built-in help pages:** Dedicated [FAQ](faq.html), [Sign-in help](help.html), and [Privacy Policy](privacy.html) pages.
 
 ## Quick start
 
@@ -32,8 +33,6 @@ npm run dev
 
 Open `http://localhost:5500`.
 
-For full Google Cloud, GitHub Pages, custom domain, and troubleshooting instructions, see [docs/SETUP.md](docs/SETUP.md).
-
 ## Folder structure
 
 ```text
@@ -45,30 +44,34 @@ For full Google Cloud, GitHub Pages, custom domain, and troubleshooting instruct
 ├── js/
 │   ├── api.js                     # YouTube Data API v3 helpers & error mapping
 │   ├── auth.js                    # Google Identity Services token handling
-│   ├── calendar.js                # FullCalendar setup, tooltips & DOM rendering
+│   ├── calendar.js                # FullCalendar setup, SVG chevrons & tooltips
 │   ├── config.example.js          # Template for generated js/config.js
 │   ├── dom.js                     # Shared DOM & UI state helpers
 │   ├── main.js                    # App orchestration & UI state
 │   ├── storage.js                 # Validated sessionStorage helpers
-│   └── theme.js                   # Pre-paint light/dark theme switcher
+│   └── theme.js                   # Pre-paint light/dark theme & SVG icon toggle
 ├── scripts/build.mjs              # Builds dist/, SEO files & local dev server
 ├── .env.example                   # Example environment config
 ├── .gitignore
 ├── CONTRIBUTING.md
+├── faq.html                       # Grouped collapsible FAQ page
 ├── favicon.png
-├── index.html
+├── help.html                      # Sign-in error help table
+├── index.html                     # Main calendar app
 ├── LICENSE                        # MIT License
 ├── package.json
-├── privacy.html
+├── privacy.html                   # Privacy policy
 ├── README.md
 └── SECURITY.md
 ```
 
-## Documentation
+## Links
 
 - [Setup & deployment guide](docs/SETUP.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
+- [FAQ](faq.html)
+- [Sign-in help](help.html)
 - [Privacy Policy](privacy.html)
 
 ## License
