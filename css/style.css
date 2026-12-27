@@ -241,6 +241,15 @@ button {
   font-size: 16px;
 }
 
+.btn-icon svg,
+.fc .fc-prev-button svg,
+.fc .fc-next-button svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex-shrink: 0;
+}
+
 .btn-gsi {
   padding-left: 10px;
   padding-right: 14px;
@@ -756,9 +765,99 @@ a:hover {
   font-size: 0.92em;
 }
 
-.policy-section ul {
+.policy-section ul,
+.policy-section ol {
   margin: 6px 0;
   padding-left: 22px;
+}
+
+.faq-item {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--bg);
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.faq-item summary {
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  list-style-position: outside;
+  transition: background-color 0.14s ease;
+}
+
+.faq-item summary:hover {
+  background: var(--surface);
+}
+
+.faq-item summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.faq-item[open] summary {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.faq-item p,
+.faq-item ul,
+.faq-item ol {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 14.5px;
+  color: var(--text);
+}
+
+.faq-item ul,
+.faq-item ol {
+  padding-left: 34px;
+  padding-top: 0;
+}
+
+.faq-item p + ul,
+.faq-item p + ol {
+  padding-top: 0;
+  padding-bottom: 12px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+}
+
+.help-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.help-table th,
+.help-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.help-table th {
+  background: var(--surface);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.help-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.help-table tbody tr:hover td {
+  background: var(--surface);
 }
 
 /* Touch targets >= 44px */

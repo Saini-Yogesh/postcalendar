@@ -88,14 +88,35 @@ function renderEventContent(arg) {
   return { domNodes: [wrap] };
 }
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function createChevronIcon(direction) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '18');
+  svg.setAttribute('height', '18');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+
+  const path = document.createElementNS(SVG_NS, 'path');
+  path.setAttribute('d', direction === 'prev' ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6');
+  svg.appendChild(path);
+  return svg;
+}
+
 function applyToolbarAccessibility(container) {
-  const labels = [
-    ['.fc-prev-button', 'Previous'],
-    ['.fc-next-button', 'Next']
+  const buttons = [
+    ['.fc-prev-button', 'prev', 'Previous'],
+    ['.fc-next-button', 'next', 'Next']
   ];
-  for (const [selector, label] of labels) {
+  for (const [selector, direction, label] of buttons) {
     const btn = container.querySelector(selector);
     if (btn) {
+      btn.replaceChildren(createChevronIcon(direction));
       btn.setAttribute('aria-label', label);
       btn.setAttribute('title', label);
     }
@@ -157,8 +178,8 @@ export function createCalendar(container) {
     initialView,
     buttonIcons: false,
     buttonText: {
-      prev: '⬅️',
-      next: '➡️',
+      prev: '',
+      next: '',
       today: 'Today',
       month: 'Month',
       week: 'Week',

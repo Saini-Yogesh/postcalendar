@@ -21,7 +21,6 @@ const elements = {
   authLabel: document.getElementById('auth-label'),
   refreshBtn: document.getElementById('refresh-btn'),
   signoutBtn: document.getElementById('signout-btn'),
-  intro: document.getElementById('intro'),
   calendar: document.getElementById('calendar')
 };
 
@@ -42,7 +41,6 @@ function updateUI() {
   elements.authLabel.textContent = hasChannels ? 'Add another channel' : 'Sign in with Google';
   elements.refreshBtn.hidden = !hasChannels;
   elements.signoutBtn.hidden = !hasChannels && !hasTokens;
-  elements.intro.hidden = hasChannels;
 
   setButtonsDisabled(actionButtons, state.busy);
 }

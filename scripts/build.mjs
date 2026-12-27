@@ -9,10 +9,10 @@ const ENV_PATH = path.join(ROOT_DIR, '.env');
 const PORT = 5500;
 const DEFAULT_SITE_URL = `http://localhost:${PORT}`;
 
-const PUBLIC_FILES = ['index.html', 'privacy.html', 'favicon.png'];
+const PUBLIC_FILES = ['index.html', 'privacy.html', 'help.html', 'faq.html', 'favicon.png'];
 const PUBLIC_DIRS = ['css', 'js', 'assets'];
 const EXCLUDED_JS = new Set(['config.js', 'config.example.js']);
-const HTML_TEMPLATE_FILES = new Set(['index.html', 'privacy.html']);
+const HTML_TEMPLATE_FILES = new Set(['index.html', 'privacy.html', 'help.html', 'faq.html']);
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -103,6 +103,12 @@ function writeSeoFiles(siteUrl) {
     '  </url>',
     '  <url>',
     `    <loc>${siteUrl}/privacy.html</loc>`,
+    '  </url>',
+    '  <url>',
+    `    <loc>${siteUrl}/help.html</loc>`,
+    '  </url>',
+    '  <url>',
+    `    <loc>${siteUrl}/faq.html</loc>`,
     '  </url>',
     '</urlset>',
     ''
