@@ -1,0 +1,17 @@
+# Environment and generated config
+.env
+.env.*
+!.env.example
+js/config.js
+
+# Build output
+dist/
+
+# Dependencies and OS/editor files
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+
+# Local scratch files
+temp.txt

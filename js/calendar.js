@@ -1,0 +1,222 @@
+import { createEl } from './dom.js';
+import { isAllowedStudioUrl, isAllowedThumbnailUrl } from './storage.js';
+
+const MOBILE_BREAKPOINT = 768;
+const DEFAULT_SCROLL_TIME = '08:00:00';
+const TIME_FORMAT = {
+  hour: 'numeric',
+  minute: '2-digit',
+  omitZeroMinute: false,
+  meridiem: 'short',
+  hour12: true
+};
+
+let tooltipEl = null;
+
+function ensureTooltip() {
+  if (tooltipEl) return tooltipEl;
+  tooltipEl = createEl('div', 'yt-tooltip');
+  tooltipEl.setAttribute('role', 'tooltip');
+  tooltipEl.hidden = true;
+  document.body.appendChild(tooltipEl);
+  return tooltipEl;
+}
+
+function showTooltip(target, text) {
+  if (!text) return;
+  const el = ensureTooltip();
+  el.textContent = text;
+  el.hidden = false;
+
+  const rect = target.getBoundingClientRect();
+  const tipRect = el.getBoundingClientRect();
+  const margin = 8;
+
+  const left = Math.max(
+    margin,
+    Math.min(rect.left + rect.width / 2 - tipRect.width / 2, window.innerWidth - tipRect.width - margin)
+  );
+  const above = rect.top - tipRect.height - margin;
+  const top = above < margin ? rect.bottom + margin : above;
+
+  el.style.left = `${Math.round(left)}px`;
+  el.style.top = `${Math.round(top)}px`;
+}
+
+function hideTooltip() {
+  if (tooltipEl) tooltipEl.hidden = true;
+}
+
+function createThumbnail(url, alt) {
+  const box = createEl('div', 'yt-thumb');
+  if (isAllowedThumbnailUrl(url)) {
+    const img = createEl('img');
+    img.src = url;
+    img.alt = alt;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.addEventListener('error', () => img.remove());
+    box.appendChild(img);
+  }
+  return box;
+}
+
+function renderEventContent(arg) {
+  const props = arg.event.extendedProps || {};
+  const videoTitle = typeof props.videoTitle === 'string' ? props.videoTitle : arg.event.title;
+  const channelTitle = typeof props.channelTitle === 'string' ? props.channelTitle : '';
+  const thumbnail = typeof props.thumbnail === 'string' ? props.thumbnail : '';
+
+  const wrap = createEl('div');
+  const meta = createEl('div', 'yt-meta');
+
+  if (arg.view.type === 'listMonth') {
+    wrap.className = 'yt-ev yt-ev-list';
+    meta.append(
+      createEl('div', 'yt-title', videoTitle),
+      createEl('div', 'yt-channel', channelTitle)
+    );
+  } else {
+    wrap.className = arg.view.type === 'dayGridMonth' ? 'yt-ev yt-ev-month' : 'yt-ev yt-ev-week';
+    meta.append(
+      createEl('span', 'yt-time', arg.timeText),
+      createEl('span', 'yt-title', videoTitle)
+    );
+  }
+
+  wrap.append(createThumbnail(thumbnail, videoTitle), meta);
+  return { domNodes: [wrap] };
+}
+
+function applyToolbarAccessibility(container) {
+  const labels = [
+    ['.fc-prev-button', 'Previous'],
+    ['.fc-next-button', 'Next']
+  ];
+  for (const [selector, label] of labels) {
+    const btn = container.querySelector(selector);
+    if (btn) {
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    }
+  }
+}
+
+function scrollToEarliestInWeek(calendar) {
+  if (!calendar || calendar.view.type !== 'timeGridWeek') return;
+
+  const { activeStart, activeEnd } = calendar.view;
+  let earliestMinutes = null;
+
+  for (const ev of calendar.getEvents()) {
+    if (!ev.start || ev.start < activeStart || ev.start >= activeEnd) continue;
+    const mins = ev.start.getHours() * 60 + ev.start.getMinutes();
+    if (earliestMinutes === null || mins < earliestMinutes) {
+      earliestMinutes = mins;
+    }
+  }
+
+  if (earliestMinutes === null) {
+    calendar.scrollToTime(DEFAULT_SCROLL_TIME);
+    return;
+  }
+
+  const padded = Math.max(0, earliestMinutes - 15);
+  const hh = String(Math.floor(padded / 60)).padStart(2, '0');
+  const mm = String(padded % 60).padStart(2, '0');
+  calendar.scrollToTime(`${hh}:${mm}:00`);
+}
+
+function bindEventPresentation(info) {
+  const color = info.event.backgroundColor || info.event.borderColor;
+  if (color) info.el.style.setProperty('--ch-color', color);
+  // Clear FullCalendar's inline dark background/border so theme-aware CSS rules apply cleanly.
+  info.el.style.backgroundColor = '';
+  info.el.style.borderColor = '';
+
+  const props = info.event.extendedProps || {};
+  const videoTitle = typeof props.videoTitle === 'string' ? props.videoTitle : info.event.title;
+  const channelTitle = typeof props.channelTitle === 'string' ? props.channelTitle : '';
+  const tooltipText = channelTitle ? `${videoTitle} — ${channelTitle}` : videoTitle;
+
+  info.el.setAttribute('aria-label', tooltipText);
+  info.el.addEventListener('mouseenter', () => showTooltip(info.el, tooltipText));
+  info.el.addEventListener('mouseleave', hideTooltip);
+  info.el.addEventListener('focus', () => showTooltip(info.el, tooltipText));
+  info.el.addEventListener('blur', hideTooltip);
+}
+
+export function createCalendar(container) {
+  if (!window.FullCalendar?.Calendar) {
+    throw new Error('Calendar library failed to load. Check your connection and reload the page.');
+  }
+
+  const initialView = window.innerWidth < MOBILE_BREAKPOINT ? 'listMonth' : 'timeGridWeek';
+
+  const calendar = new window.FullCalendar.Calendar(container, {
+    initialView,
+    buttonIcons: false,
+    buttonText: {
+      prev: '⬅️',
+      next: '➡️',
+      today: 'Today',
+      month: 'Month',
+      week: 'Week',
+      list: 'List'
+    },
+    buttonHints: {
+      prev: 'Previous',
+      next: 'Next',
+      today: 'Today'
+    },
+    headerToolbar: {
+      left: 'prev,next today',
+      center: 'title',
+      right: 'dayGridMonth,timeGridWeek,listMonth'
+    },
+    allDaySlot: false,
+    slotMinTime: '00:00:00',
+    slotMaxTime: '24:00:00',
+    defaultTimedEventDuration: '00:30',
+    slotEventOverlap: false,
+    slotLabelFormat: TIME_FORMAT,
+    eventTimeFormat: TIME_FORMAT,
+    nowIndicator: true,
+    height: '100%',
+    eventContent: renderEventContent,
+    eventDidMount: bindEventPresentation,
+    datesSet: () => {
+      applyToolbarAccessibility(container);
+      hideTooltip();
+      scrollToEarliestInWeek(calendar);
+    },
+    eventClick: info => {
+      info.jsEvent.preventDefault();
+      hideTooltip();
+      if (isAllowedStudioUrl(info.event.url)) {
+        window.open(info.event.url, '_blank', 'noopener,noreferrer');
+      }
+    }
+  });
+
+  window.addEventListener('scroll', hideTooltip, { passive: true, capture: true });
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') hideTooltip();
+  });
+
+  calendar.render();
+  applyToolbarAccessibility(container);
+  scrollToEarliestInWeek(calendar);
+  return calendar;
+}
+
+export function renderChannels(calendar, channels) {
+  hideTooltip();
+  for (const source of calendar.getEventSources()) {
+    source.remove();
+  }
+  for (const channel of channels) {
+    calendar.addEventSource(channel.events);
+  }
+  scrollToEarliestInWeek(calendar);
+}
