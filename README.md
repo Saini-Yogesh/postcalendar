@@ -4,6 +4,8 @@ A static, browser-based calendar that shows your upcoming scheduled YouTube vide
 
 > Independent open-source project — not affiliated with, endorsed by, or sponsored by YouTube or Google.
 
+![YouTube Schedule Calendar preview using sample data](assets/og-image.png)
+
 ## Features
 
 - **Multi-channel Google Sign-In:** Add one or more YouTube channels using read-only OAuth (`youtube.readonly`).
