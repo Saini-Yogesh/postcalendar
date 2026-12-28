@@ -1,4 +1,6 @@
-import { isAllowedStudioUrl, isAllowedThumbnailUrl } from './storage.js';
+import { ERROR_MESSAGES } from '../constants/errors.js';
+import { isFutureIsoDate } from '../utils/dates.js';
+import { isAllowedStudioUrl, isAllowedThumbnailUrl } from '../utils/validation.js';
 
 const API_BASE = 'https://www.googleapis.com/youtube/v3/';
 
@@ -12,7 +14,7 @@ export class ApiError extends Error {
 
 function assertOnline() {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-    throw new ApiError('offline', 'You appear to be offline. Check your connection and try again.');
+    throw new ApiError('offline', ERROR_MESSAGES.offline);
   }
 }
 
@@ -27,9 +29,9 @@ async function apiGet(token, path, params) {
     });
   } catch {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      throw new ApiError('offline', 'You appear to be offline. Check your connection and try again.');
+      throw new ApiError('offline', ERROR_MESSAGES.offline);
     }
-    throw new ApiError('network_error', 'Could not reach YouTube. Check your connection and try again.');
+    throw new ApiError('network_error', ERROR_MESSAGES.network);
   }
 
   let data = null;
@@ -43,25 +45,19 @@ async function apiGet(token, path, params) {
     const reasons = (data?.error?.errors || []).map(err => err.reason);
 
     if (response.status === 401 || reasons.includes('authError')) {
-      throw new ApiError('expired_token', 'Your Google session expired. Sign in again to refresh.');
+      throw new ApiError('expired_token', ERROR_MESSAGES.expiredToken);
     }
     if (
       response.status === 403 &&
       (reasons.includes('quotaExceeded') || reasons.includes('dailyLimitExceeded'))
     ) {
-      throw new ApiError(
-        'quota_exceeded',
-        'Daily limit reached. Please try again later.'
-      );
+      throw new ApiError('quota_exceeded', ERROR_MESSAGES.quotaExceeded);
     }
     if (response.status === 403) {
-      throw new ApiError(
-        'forbidden',
-        'Access to YouTube data was denied. Sign in again and grant read-only permission.'
-      );
+      throw new ApiError('forbidden', ERROR_MESSAGES.forbidden);
     }
 
-    const message = data?.error?.message || `YouTube request failed (HTTP ${response.status}).`;
+    const message = data?.error?.message || `Request failed (HTTP ${response.status}).`;
     throw new ApiError('http_error', message);
   }
 
@@ -70,10 +66,7 @@ async function apiGet(token, path, params) {
 
 function buildEvent(video, channelTitle, color, now) {
   const publishAt = video?.status?.publishAt;
-  if (!publishAt) return null;
-
-  const publishDate = new Date(publishAt);
-  if (Number.isNaN(publishDate.getTime()) || publishDate <= now) return null;
+  if (!isFutureIsoDate(publishAt, now)) return null;
 
   const studioUrl = `https://studio.youtube.com/video/${video.id}/edit`;
   if (!isAllowedStudioUrl(studioUrl)) return null;
@@ -85,7 +78,7 @@ function buildEvent(video, channelTitle, color, now) {
 
   return {
     title: `${videoTitle} (${channelTitle})`,
-    start: publishDate.toISOString(),
+    start: new Date(publishAt).toISOString(),
     color,
     url: studioUrl,
     extendedProps: {
@@ -103,22 +96,22 @@ export async function fetchChannelIdentity(token) {
   });
   const channel = data.items?.[0];
   if (!channel || !channel.id) {
-    throw new ApiError('no_channel', 'No YouTube channel was found on this Google account.');
+    throw new ApiError('no_channel', ERROR_MESSAGES.noChannel);
   }
   const uploadsPlaylistId = channel.contentDetails?.relatedPlaylists?.uploads;
   if (!uploadsPlaylistId) {
-    throw new ApiError('no_channel', 'Could not find the uploads playlist for this YouTube channel.');
+    throw new ApiError('no_channel', ERROR_MESSAGES.noUploadsPlaylist);
   }
   return {
     channelId: channel.id,
-    channelTitle: typeof channel.snippet?.title === 'string' ? channel.snippet.title : 'YouTube channel',
+    channelTitle: typeof channel.snippet?.title === 'string' ? channel.snippet.title : 'Channel',
     uploadsPlaylistId
   };
 }
 
-export async function fetchScheduledVideos(token, channel, color) {
-  const now = new Date();
+export async function fetchScheduledVideos(token, channel, color, now = new Date()) {
   const events = [];
+  const seenIds = new Set();
   let pageToken = '';
 
   do {
@@ -133,7 +126,9 @@ export async function fetchScheduledVideos(token, channel, color) {
     const items = Array.isArray(page.items) ? page.items : [];
     const ids = items
       .map(item => item?.contentDetails?.videoId)
-      .filter(id => typeof id === 'string' && id.length > 0);
+      .filter(id => typeof id === 'string' && id.length > 0 && !seenIds.has(id));
+
+    for (const id of ids) seenIds.add(id);
 
     if (ids.length) {
       const videosData = await apiGet(token, 'videos', {

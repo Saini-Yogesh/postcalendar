@@ -1,40 +1,42 @@
+import { SAMPLE_DAYS } from '../constants/app.js';
+import { isValidHexColor } from '../utils/validation.js';
+
 const SAMPLE_CHANNELS = [
   {
     channelId: 'sample-channel-a',
-    channelTitle: 'TechOrbit',
+    channelTitle: 'Studio North (Sample)',
     titles: [
-      'RTX 5090 Gaming Test',
-      'RTX 5070 vs RTX 4070',
-      'PS5 Pro vs Gaming PC',
-      '4K Gaming on RTX 5080',
-      'Intel vs AMD Gaming',
-      'Best Budget Gaming PC',
-      'RTX 4090 Benchmark',
-      '8GB vs 16GB VRAM',
-      'DLSS vs FSR',
-      'Laptop vs Desktop GPU'
+      'Morning Desk Setup Tips',
+      'Camera Focus Basics',
+      'Quick Lighting Check',
+      'Audio Mic Comparison',
+      'Simple Editing Workflow',
+      'Color Grading First Steps',
+      'Backdrop Ideas on a Budget',
+      'Thumbnail Layout Breakdown',
+      'Weekly Creator Q&A',
+      'Shot List Planning Guide'
     ]
   },
   {
     channelId: 'sample-channel-b',
-    channelTitle: 'PixelBench',
+    channelTitle: 'Pixel Craft (Sample)',
     titles: [
-      'GTA 6 Graphics Test',
-      'Cyberpunk 2077 in 4K',
-      'RTX 5060 FPS Test',
-      'RTX ON vs RTX OFF',
-      'Low vs Ultra Graphics',
-      '144Hz vs 240Hz',
-      '1080p vs 1440p vs 4K',
-      '16GB vs 32GB RAM',
-      'SSD vs HDD Speed Test',
-      'RTX 3060 in 2026'
+      'Keyboard Shortcuts Recap',
+      'Weekend Sketch Challenge',
+      'Grid Layout Walkthrough',
+      'Clean Typography Habits',
+      'Color Palette Study',
+      'Speed Build Highlights',
+      'Design Critique Session',
+      'Quick Pasta Idea',
+      'City Walk Photo Log',
+      'Focus Music Mix'
     ]
   }
 ];
 
-// One varied slot per 6-hour block (00-06, 06-12, 12-18, 18-24) so the schedule
-// always looks active regardless of what time the user opens the app.
+// One varied slot per 6-hour block (00-06, 06-12, 12-18, 18-24).
 const DAILY_SLOTS = [
   [[2, 30], [8, 0], [14, 30], [20, 0]],
   [[1, 0], [9, 30], [15, 0], [21, 30]],
@@ -46,7 +48,7 @@ const DAILY_SLOTS = [
 ];
 
 function createPlaceholderThumb(color) {
-  const safeColor = /^#[0-9a-fA-F]{6}$/.test(color) ? color : '#6d6fe8';
+  const safeColor = isValidHexColor(color) ? color : '#6d6fe8';
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">` +
     `<rect width="160" height="90" rx="8" fill="${safeColor}"/>` +
@@ -57,7 +59,7 @@ function createPlaceholderThumb(color) {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
-export function createSampleChannels(colors, days = 30) {
+export function createSampleChannels(colors, days = SAMPLE_DAYS, now = new Date()) {
   const palette = Array.isArray(colors) && colors.length >= 2 ? colors : ['#6d6fe8', '#1b9e77'];
   const thumbs = SAMPLE_CHANNELS.map((_, idx) => createPlaceholderThumb(palette[idx % palette.length]));
 
@@ -68,7 +70,6 @@ export function createSampleChannels(colors, days = 30) {
     events: []
   }));
 
-  const now = new Date();
   const base = new Date(now);
   base.setHours(0, 0, 0, 0);
 
@@ -81,7 +82,6 @@ export function createSampleChannels(colors, days = 30) {
       when.setDate(base.getDate() + dayOffset);
       when.setHours(hour, minute, 0, 0);
 
-      // Never show past times — only upcoming scheduled slots.
       if (when <= now) continue;
 
       const channelIndex = (dayOffset + s) % SAMPLE_CHANNELS.length;
@@ -100,7 +100,6 @@ export function createSampleChannels(colors, days = 30) {
           channelTitle: meta.channelTitle
         }
       });
-
       seq += 1;
     }
   }

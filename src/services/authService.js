@@ -1,35 +1,30 @@
-const YOUTUBE_READONLY_SCOPE = 'https://www.googleapis.com/auth/youtube.readonly';
+import { YOUTUBE_READONLY_SCOPE } from '../constants/app.js';
+import { ERROR_MESSAGES } from '../constants/errors.js';
 
-// Access tokens live in memory only and are never persisted to storage.
+// Access tokens stay in memory only and are never persisted to storage.
 const activeTokens = new Set();
 const tokensByChannel = new Map();
 let tokenClient = null;
 
 function formatGisError(err) {
-  if (err?.type === 'popup_closed') {
-    return 'Sign-in popup was closed before finishing.';
-  }
-  if (err?.type === 'popup_failed_to_open') {
-    return 'Sign-in popup was blocked by your browser. Allow popups for this site and try again.';
-  }
+  if (err?.type === 'popup_closed') return ERROR_MESSAGES.popupClosed;
+  if (err?.type === 'popup_failed_to_open') return ERROR_MESSAGES.popupBlocked;
   return `Sign-in could not start (${err?.type || 'unknown error'}). Please try again.`;
 }
 
 function formatOAuthError(response) {
-  if (response.error === 'access_denied') {
-    return 'Access was denied. Sign in again and grant read-only YouTube permission to view your schedule.';
-  }
+  if (response.error === 'access_denied') return ERROR_MESSAGES.accessDenied;
   return `Sign-in failed: ${response.error}`;
 }
 
 export function requestAccessToken({ clientId, prompt = 'select_account', onToken, onError }) {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-    onError('You appear to be offline. Check your connection and try again.');
+    onError(ERROR_MESSAGES.offline);
     return false;
   }
 
   if (!window.google?.accounts?.oauth2?.initTokenClient) {
-    onError('Google sign-in is still loading. Please wait a moment and try again.');
+    onError(ERROR_MESSAGES.gisLoading);
     return false;
   }
 
@@ -46,7 +41,7 @@ export function requestAccessToken({ clientId, prompt = 'select_account', onToke
           return;
         }
         if (!response?.access_token) {
-          onError('Google did not return an access token. Please try again.');
+          onError(ERROR_MESSAGES.missingToken);
           return;
         }
         activeTokens.add(response.access_token);
@@ -74,10 +69,6 @@ export function forgetChannelToken(channelId) {
 
 export function getChannelToken(channelId) {
   return tokensByChannel.get(channelId) || null;
-}
-
-export function hasActiveTokens() {
-  return activeTokens.size > 0;
 }
 
 export function revokeAllTokens() {
