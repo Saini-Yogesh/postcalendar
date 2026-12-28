@@ -1,0 +1,7 @@
+# Repository Rules for Agents
+
+1. **Every code change must update the related docs and tests, and pass `npm run lint`, `npm test`, and `npm run build` before commit.**
+2. Never commit `.env`, client secrets, API keys, personal emails, or real channel/video data. Use placeholders only.
+3. Never use `dangerouslySetInnerHTML`, `innerHTML`, `eval`, or inline scripts. Keep the strict CSP in `vercel.json` intact.
+4. Keep `main` (`v1-vanilla`) untouched when working on `production`, and never force-push or push without explicit approval.
+5. Never mark an unexecuted check as PASS.

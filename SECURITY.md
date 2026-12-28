@@ -2,16 +2,18 @@
 
 ## Supported versions
 
-Only the latest commit on `main` is actively maintained.
+The `production` branch (`https://postcalendar.online`) and `main` (`v1-vanilla`) receive security fixes.
 
 ## Security design
 
 - **Read-only scope:** Requests only `https://www.googleapis.com/auth/youtube.readonly`.
 - **No client secret or backend:** Static client-side app; all API calls go directly from your browser to Google.
-- **In-memory tokens:** OAuth access tokens are never saved to `sessionStorage`, `localStorage`, or cookies, and are revoked on sign-out.
-- **Strict CSP & SRI:** Disallows inline scripts (`js/theme.js` loads under `script-src 'self'`); pins FullCalendar `6.1.15` with a verified SHA-384 Subresource Integrity hash.
-- **Pinned CI actions:** All GitHub Actions in `.github/workflows/deploy.yml` are pinned to full commit SHAs with minimal permissions.
-- **Safe rendering & validation:** No API or user data is passed to `innerHTML`. Restored `sessionStorage` entries are validated against strict allowlists (`https://studio.youtube.com/video/<id>/edit` links and `https://*.ytimg.com` thumbnails).
+- **In-memory tokens:** OAuth access tokens live in memory only (`src/services/authService.js`), are never saved to `sessionStorage`, `localStorage`, or cookies, and are revoked on sign-out.
+- **Strict CSP & security headers:** Enforced via HTTP headers in `vercel.json` (`default-src 'self'`, no `cdn.jsdelivr.net` or `unsafe-eval`, `frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, HSTS).
+- **Pre-paint theme script:** `public/theme-init.js` loads as a local file under `script-src 'self'` (no inline scripts).
+- **Pinned CI workflow:** `.github/workflows/ci.yml` pins all GitHub Actions to full commit SHAs with read-only permissions (`contents: read`).
+- **Safe rendering & validation:** No `dangerouslySetInnerHTML`, `innerHTML`, or `eval`. Restored `sessionStorage` data is validated against strict allowlists (`https://studio.youtube.com/video/<id>/edit` links and `https://*.ytimg.com` thumbnails).
+- **No analytics or tracking.**
 
 ## Reporting a vulnerability
 

@@ -1,24 +1,22 @@
 # Contributing
 
-Thanks for helping improve **YouTube Schedule Calendar**.
+Thanks for helping improve **PostCalendar**.
 
 ## Local setup
 
-Follow [docs/SETUP.md](docs/SETUP.md) to configure your own `.env` and start `npm run dev`.
+Follow [docs/SETUP.md](docs/SETUP.md) to configure `.env` (`VITE_GOOGLE_CLIENT_ID`), run `npm ci`, and start `npm run dev` (`http://localhost:5500`).
 
 ## Guidelines
 
-- Keep the app **vanilla HTML, CSS, and ES modules** — no frameworks, bundlers, or runtime dependencies.
-- **No inline scripts or inline event handlers.** Keep the strict Content Security Policy intact.
-- **Never pass API or user data to `innerHTML`.** Use DOM helpers in `js/dom.js`.
-- **Keep colors in CSS variables** inside `:root` / `[data-theme="light"]` and `[data-theme="dark"]` in `css/style.css`.
-- **Use inline SVG icons** created with `createElementNS` (no emojis for toolbar or theme controls).
-- **Privacy & security:** Never commit `.env`, `js/config.js`, client secrets, real channel names, video titles, personal emails, or real screenshots. Use placeholders like `YOUR_CLIENT_ID` and `YOUR-USERNAME`.
-- Keep changes small, responsive, and accessible (keyboard focus states, ARIA labels, readable contrast in both themes).
+- Keep the app **React + Vite (JavaScript only)** with **CSS Modules** (`*.module.css`) and shared theme variables in `src/styles/global.css`. No backend, no TypeScript, no unnecessary dependencies.
+- Keep API calls inside `src/services/`, shared state in `src/hooks/`, and small single-purpose UI components in `src/components/` and `src/features/`.
+- **Never use `dangerouslySetInnerHTML`, `innerHTML`, or inline scripts.** Keep the strict CSP in `vercel.json` intact.
+- **Privacy & security:** Never commit `.env`, client secrets, real channel names, video titles, personal emails, or real screenshots. Use placeholders such as `YOUR_CLIENT_ID` and `YOUR-USERNAME`.
+- Keep static pages (`privacy.html`, `help.html`, `faq.html`) and the home page intro readable without JavaScript.
+- Keep changes accessible (keyboard focus, ARIA labels, contrast in both themes, `44px` touch targets).
 
-## Before opening a pull request
+## Before committing / opening a pull request
 
-1. Run `npm run build` and verify it completes cleanly.
-2. Check syntax on modified JS files (`node --check js/<file>.js`).
-3. Confirm zero console or CSP errors in DevTools in both themes at `375px`, `768px`, and `1440px`.
-4. Run `git status` to confirm no `.env`, `dist/`, or sensitive files are staged.
+1. Update related docs and Vitest tests for every code change.
+2. Run `npm run lint`, `npm test`, and `npm run build` — all must pass.
+3. Check `git status` to confirm no `.env`, `dist/`, `node_modules/`, or sensitive files are staged.
