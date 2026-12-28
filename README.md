@@ -6,6 +6,10 @@ See upcoming scheduled YouTube videos across multiple channels in one client-sid
 
 ![PostCalendar preview using sample data](public/og-image.png)
 
+## Demo
+
+[Watch the demo video](assets/youtube-calendar-demo.mp4)
+
 ## Features
 
 - **Multi-channel Google Sign-In:** Read-only OAuth (`youtube.readonly`) with **Add another channel**.
