@@ -1,5 +1,7 @@
 # YouTube Schedule Calendar
 
+> **Archived:** This branch preserves the original v1 vanilla app (`v1-vanilla`) for reference only. Active development moved to [`main`](../../tree/main) (**PostCalendar** — https://www.postcalendar.online).
+
 A static, browser-based calendar that shows your upcoming scheduled YouTube videos across multiple channels in one view. Click any event to open that video in YouTube Studio.
 
 > Independent open-source project — not affiliated with, endorsed by, or sponsored by YouTube or Google.
