@@ -339,6 +339,75 @@ a:focus-visible,
   color: var(--text-muted);
 }
 
+/* Loading spinner inside active button */
+.btn.is-loading {
+  opacity: 0.85;
+  cursor: wait;
+}
+
+.btn.is-loading::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  flex-shrink: 0;
+  animation: yt-spin 0.7s linear infinite;
+}
+
+@keyframes yt-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn.is-loading::after {
+    animation-duration: 2.5s;
+  }
+}
+
+/* Signed-in empty state banner */
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13.5px;
+  flex-shrink: 0;
+}
+
+.empty-state p {
+  margin: 0;
+}
+
+/* Relative time cue badge in List view */
+.yt-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.yt-rel-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--active-bg);
+  color: var(--active-text);
+  white-space: nowrap;
+}
+
 /* Main workspace fills remaining viewport height */
 .app-main {
   flex: 1 1 auto;
@@ -1182,8 +1251,24 @@ a.yt-ev:focus-visible {
   }
 }
 
-/* Very narrow phones (320px-480px): stack toolbar into 3 clean rows */
+/* Very narrow phones (320px-480px): compact header & 3-row toolbar */
 @media (max-width: 480px) {
+  .app-header {
+    padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 6px max(10px, env(safe-area-inset-left));
+    gap: 6px;
+  }
+
+  .status-text {
+    font-size: 12px;
+    padding: 3px 8px;
+    line-height: 1.3;
+  }
+
+  .header-actions .btn:not(.btn-icon) {
+    font-size: 12.5px;
+    padding: 0 10px;
+  }
+
   .fc .fc-toolbar-chunk:nth-child(1) {
     flex: 1 1 100%;
     justify-content: space-between;

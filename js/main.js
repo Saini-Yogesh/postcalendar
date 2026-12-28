@@ -21,6 +21,7 @@ const elements = {
   authLabel: document.getElementById('auth-label'),
   refreshBtn: document.getElementById('refresh-btn'),
   signoutBtn: document.getElementById('signout-btn'),
+  emptyState: document.getElementById('empty-state'),
   calendar: document.getElementById('calendar')
 };
 
@@ -30,6 +31,7 @@ const state = {
   channels: [],
   sampleMode: false,
   busy: false,
+  busyAction: null,
   calendar: null
 };
 
@@ -37,6 +39,10 @@ const setStatus = (message, isError = false, link = null) => {
   elements.status.classList.toggle('is-sample', state.sampleMode && !isError);
   setStatusMessage(elements.status, message, isError, link);
 };
+
+function countEvents(channels) {
+  return channels.reduce((sum, ch) => sum + ch.events.length, 0);
+}
 
 function showError(err, fallback) {
   if (err instanceof ApiError && err.code === 'quota_exceeded') {
@@ -48,21 +54,28 @@ function showError(err, fallback) {
 
 function updateUI() {
   const hasChannels = state.channels.length > 0;
+  const hasTokens = hasChannels && state.channels.some(ch => Boolean(getChannelToken(ch.channelId)));
 
   elements.authLabel.textContent = hasChannels ? 'Add another channel' : 'Sign in with Google';
   elements.refreshBtn.hidden = !hasChannels || state.sampleMode;
   elements.signoutBtn.hidden = !hasChannels || state.sampleMode;
 
+  const refreshHint = hasTokens ? 'Refresh scheduled videos' : 'Sign in again to refresh';
+  elements.refreshBtn.setAttribute('title', refreshHint);
+  elements.refreshBtn.setAttribute('aria-label', refreshHint);
+
+  elements.addBtn.classList.toggle('is-loading', state.busy && state.busyAction === 'auth');
+  elements.refreshBtn.classList.toggle('is-loading', state.busy && state.busyAction === 'refresh');
+
+  elements.emptyState.hidden = !hasChannels || state.sampleMode || countEvents(state.channels) > 0;
+
   setButtonsDisabled(actionButtons, state.busy);
 }
 
-function setBusy(busy) {
+function setBusy(busy, action = null) {
   state.busy = busy;
+  state.busyAction = busy ? action : null;
   updateUI();
-}
-
-function countEvents(channels) {
-  return channels.reduce((sum, ch) => sum + ch.events.length, 0);
 }
 
 function upsertChannel(updated) {
@@ -78,7 +91,7 @@ function upsertChannel(updated) {
 
 async function handleAccessToken(token) {
   if (state.busy) return;
-  setBusy(true);
+  setBusy(true, 'auth');
   setStatus('Loading scheduled videos…');
 
   try {
@@ -89,7 +102,7 @@ async function handleAccessToken(token) {
       : CHANNEL_COLORS[state.channels.length % CHANNEL_COLORS.length];
 
     const channelData = await fetchScheduledVideos(token, identity, color);
-    // Strict separation: clear sample mode and sample events before rendering real data.
+    // Strict separation: clear sample mode before rendering real data.
     if (state.sampleMode) {
       state.sampleMode = false;
     }
@@ -117,7 +130,7 @@ async function handleRefresh() {
     return;
   }
 
-  setBusy(true);
+  setBusy(true, 'refresh');
   setStatus('Refreshing scheduled videos…');
 
   let updatedCount = 0;
@@ -196,7 +209,9 @@ function handleSignOut() {
 
 function init() {
   try {
-    state.calendar = createCalendar(elements.calendar);
+    state.calendar = createCalendar(elements.calendar, {
+      onSampleSignIn: handleAddClick
+    });
   } catch (err) {
     setStatus(err instanceof Error ? err.message : 'Could not initialize calendar.', true);
     elements.addBtn.disabled = true;

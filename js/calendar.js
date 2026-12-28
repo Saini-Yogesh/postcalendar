@@ -15,6 +15,7 @@ let tooltipEl = null;
 let sheetEl = null;
 let sheetBackdropEl = null;
 let lastFocusedEl = null;
+let sampleSignInHandler = null;
 
 function isTouchLayout() {
   return (
@@ -122,7 +123,15 @@ function showEventSheet(event) {
   }
 
   const actions = createEl('div', 'yt-modal-actions');
-  if (studioUrl) {
+  if (isSample && typeof sampleSignInHandler === 'function') {
+    const signInBtn = createEl('button', 'btn btn-sheet-open', 'Sign in with Google');
+    signInBtn.type = 'button';
+    signInBtn.addEventListener('click', () => {
+      hideEventSheet();
+      sampleSignInHandler();
+    });
+    actions.appendChild(signInBtn);
+  } else if (studioUrl) {
     const openLink = createEl('a', 'btn btn-sheet-open', 'Open in YouTube Studio');
     openLink.href = studioUrl;
     openLink.target = '_blank';
@@ -186,6 +195,26 @@ function createThumbnail(url, alt, isSample = false) {
   return box;
 }
 
+function formatRelativeCue(start) {
+  if (!start) return '';
+  const now = new Date();
+  const diffMs = start.getTime() - now.getTime();
+  if (diffMs <= 0) return '';
+
+  const sameDay = start.toDateString() === now.toDateString();
+  const diffMins = Math.ceil(diffMs / 60_000);
+  if (diffMins < 60) return `In ${diffMins}m`;
+
+  const diffHours = Math.round(diffMs / 3_600_000);
+  if (sameDay) return `Today · ${diffHours}h`;
+
+  const tomorrow = new Date(now);
+  tomorrow.setDate(now.getDate() + 1);
+  if (start.toDateString() === tomorrow.toDateString()) return 'Tomorrow';
+
+  return '';
+}
+
 function renderEventContent(arg) {
   const props = arg.event.extendedProps || {};
   const isSample = props.isSample === true;
@@ -205,8 +234,12 @@ function renderEventContent(arg) {
 
   if (isList) {
     wrap.className = 'yt-ev yt-ev-list';
+    const titleRow = createEl('div', 'yt-title-row');
+    titleRow.appendChild(createEl('div', 'yt-title', videoTitle));
+    const cue = formatRelativeCue(arg.event.start);
+    if (cue) titleRow.appendChild(createEl('span', 'yt-rel-badge', cue));
     meta.append(
-      createEl('div', 'yt-title', videoTitle),
+      titleRow,
       createEl('div', 'yt-channel', channelTitle)
     );
   } else {
@@ -330,7 +363,8 @@ function bindEventPresentation(info) {
   }
 }
 
-export function createCalendar(container) {
+export function createCalendar(container, options = {}) {
+  sampleSignInHandler = typeof options.onSampleSignIn === 'function' ? options.onSampleSignIn : null;
   if (!window.FullCalendar?.Calendar) {
     throw new Error('Calendar library failed to load. Check your connection and reload the page.');
   }
