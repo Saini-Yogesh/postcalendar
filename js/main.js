@@ -10,6 +10,7 @@ import {
 } from './auth.js';
 import { createCalendar, renderChannels } from './calendar.js';
 import { setButtonsDisabled, setStatusMessage } from './dom.js';
+import { createSampleChannels } from './sample.js';
 import { clearChannels, restoreChannels, saveChannels } from './storage.js';
 
 // Channel accent colors chosen for clear visibility as borders/tints in both light and dark themes.
@@ -28,12 +29,15 @@ const actionButtons = [elements.addBtn, elements.refreshBtn, elements.signoutBtn
 
 const state = {
   channels: [],
+  sampleMode: false,
   busy: false,
   calendar: null
 };
 
-const setStatus = (message, isError = false, link = null) =>
+const setStatus = (message, isError = false, link = null) => {
+  elements.status.classList.toggle('is-sample', state.sampleMode && !isError);
   setStatusMessage(elements.status, message, isError, link);
+};
 
 function showError(err, fallback) {
   if (err instanceof ApiError && err.code === 'quota_exceeded') {
@@ -48,8 +52,8 @@ function updateUI() {
   const hasTokens = hasActiveTokens();
 
   elements.authLabel.textContent = hasChannels ? 'Add another channel' : 'Sign in with Google';
-  elements.refreshBtn.hidden = !hasChannels;
-  elements.signoutBtn.hidden = !hasChannels && !hasTokens;
+  elements.refreshBtn.hidden = !hasChannels || state.sampleMode;
+  elements.signoutBtn.hidden = (!hasChannels && !hasTokens) || state.sampleMode;
 
   setButtonsDisabled(actionButtons, state.busy);
 }
@@ -87,6 +91,10 @@ async function handleAccessToken(token) {
       : CHANNEL_COLORS[state.channels.length % CHANNEL_COLORS.length];
 
     const channelData = await fetchScheduledVideos(token, identity, color);
+    // Strict separation: clear sample mode and sample events before rendering real data.
+    if (state.sampleMode) {
+      state.sampleMode = false;
+    }
     rememberChannelToken(identity.channelId, token);
     upsertChannel(channelData);
 
@@ -173,16 +181,19 @@ function handleAddClick() {
   });
 }
 
+function showSampleData(message = 'Sample data — sign in to see yours.') {
+  state.sampleMode = true;
+  renderChannels(state.calendar, createSampleChannels(CHANNEL_COLORS, 30));
+  updateUI();
+  setStatus(message);
+}
+
 function handleSignOut() {
   if (state.busy) return;
   revokeAllTokens();
   state.channels = [];
   clearChannels();
-  if (state.calendar) {
-    renderChannels(state.calendar, []);
-  }
-  updateUI();
-  setStatus('Signed out.');
+  showSampleData('Signed out. Showing sample data.');
 }
 
 function init() {
@@ -197,8 +208,11 @@ function init() {
   const restored = restoreChannels(CHANNEL_COLORS);
   if (restored.length > 0) {
     state.channels = restored;
+    state.sampleMode = false;
     renderChannels(state.calendar, state.channels);
     setStatus(`Restored ${restored.length} channel(s): ${countEvents(restored)} scheduled`);
+  } else {
+    showSampleData();
   }
 
   elements.addBtn.addEventListener('click', handleAddClick);

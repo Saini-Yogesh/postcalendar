@@ -29,6 +29,7 @@
   --tooltip-text: #f1f1f1;
   --shadow-sm: rgba(15, 15, 15, 0.08);
   --shadow-md: rgba(15, 15, 15, 0.16);
+  --backdrop: rgba(15, 15, 15, 0.45);
   --thumb-bg: #e5e5e5;
   --channel-default: #6d6fe8;
   --scrollbar-thumb: #c1c1c1;
@@ -86,6 +87,7 @@
   --tooltip-text: #0f0f0f;
   --shadow-sm: rgba(0, 0, 0, 0.35);
   --shadow-md: rgba(0, 0, 0, 0.55);
+  --backdrop: rgba(0, 0, 0, 0.65);
   --thumb-bg: #3f3f3f;
   --channel-default: #7d7ff0;
   --scrollbar-thumb: #4f4f4f;
@@ -197,6 +199,23 @@ body.app-body {
   border-radius: var(--radius-sm);
   background: var(--surface);
   border: 1px solid transparent;
+}
+
+.status-text.is-sample {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.status-text.is-sample::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--link);
+  flex-shrink: 0;
 }
 
 .status-text.is-error {
@@ -460,6 +479,19 @@ a:hover {
   color: var(--text-muted);
 }
 
+.fc .fc-timegrid-now-indicator-line {
+  border-color: var(--accent);
+  border-top-width: 2px;
+  z-index: 5;
+}
+
+.fc .fc-timegrid-now-indicator-arrow {
+  border-color: var(--accent);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  z-index: 5;
+}
+
 /* Shared event card colors across Week, Month, and List views */
 .fc-event {
   cursor: pointer;
@@ -694,44 +726,104 @@ a.yt-ev:focus-visible {
   overflow-wrap: anywhere;
 }
 
-/* Touch event preview bar (full title without relying on hover) */
-.yt-sheet {
+/* Centered event preview popup (backdrop click or Esc closes) */
+.yt-modal-backdrop {
   position: fixed;
-  left: max(10px, env(safe-area-inset-left));
-  right: max(10px, env(safe-area-inset-right));
-  bottom: max(10px, env(safe-area-inset-bottom));
+  inset: 0;
   z-index: 120;
-  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: var(--backdrop);
+  backdrop-filter: blur(2px);
+}
+
+.yt-modal-backdrop[hidden] {
+  display: none;
+}
+
+.yt-modal {
+  width: min(400px, 100%);
+  padding: 16px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
   border-left: 4px solid var(--ch-color, var(--channel-default));
   background: var(--bg);
   color: var(--text);
-  box-shadow: 0 8px 28px var(--shadow-md);
+  box-shadow: 0 12px 36px var(--shadow-md);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
-.yt-sheet-title {
-  font-size: 15px;
+.yt-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.yt-modal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
   font-weight: 600;
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.yt-modal-badge.is-sample::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--link);
+}
+
+.yt-modal-close {
+  border-color: transparent;
+  background: transparent;
+}
+
+.yt-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.yt-modal-title {
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
-.yt-sheet-meta {
-  font-size: 12.5px;
+.yt-modal-meta {
+  font-size: 13px;
   color: var(--text-muted);
-  margin-top: 2px;
 }
 
-.yt-sheet-actions {
+.yt-modal-note {
+  font-size: 13px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  margin-top: 8px;
+}
+
+.yt-modal-actions {
   display: flex;
   gap: 8px;
-  flex-wrap: wrap;
 }
 
-.yt-sheet-actions .btn {
+.yt-modal-actions .btn {
   flex: 1 1 auto;
   min-height: 44px;
 }

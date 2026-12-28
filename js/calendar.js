@@ -13,6 +13,8 @@ const TIME_FORMAT = {
 
 let tooltipEl = null;
 let sheetEl = null;
+let sheetBackdropEl = null;
+let lastFocusedEl = null;
 
 function isTouchLayout() {
   return (
@@ -22,15 +24,63 @@ function isTouchLayout() {
 }
 
 function hideEventSheet() {
+  if (sheetBackdropEl) sheetBackdropEl.hidden = true;
   if (sheetEl) {
     sheetEl.hidden = true;
     sheetEl.replaceChildren();
   }
+  if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+    lastFocusedEl.focus();
+  }
+  lastFocusedEl = null;
+}
+
+function isAllowedSampleThumbnail(url) {
+  return typeof url === 'string' && url.startsWith('data:image/svg+xml;charset=utf-8,');
+}
+
+function createCloseIcon() {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '18');
+  svg.setAttribute('height', '18');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+
+  for (const d of ['M18 6 6 18', 'm6 6 12 12']) {
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', d);
+    svg.appendChild(path);
+  }
+  return svg;
+}
+
+function ensureEventModal() {
+  if (sheetBackdropEl && sheetEl) return;
+  sheetBackdropEl = createEl('div', 'yt-modal-backdrop');
+  sheetBackdropEl.hidden = true;
+  sheetBackdropEl.addEventListener('click', e => {
+    if (e.target === sheetBackdropEl) hideEventSheet();
+  });
+
+  sheetEl = createEl('div', 'yt-modal');
+  sheetEl.setAttribute('role', 'dialog');
+  sheetEl.setAttribute('aria-modal', 'true');
+  sheetEl.setAttribute('aria-label', 'Video details');
+  sheetEl.hidden = true;
+
+  sheetBackdropEl.appendChild(sheetEl);
+  document.body.appendChild(sheetBackdropEl);
 }
 
 function showEventSheet(event) {
-  const studioUrl = isAllowedStudioUrl(event.url) ? event.url : '';
   const props = event.extendedProps || {};
+  const isSample = props.isSample === true;
+  const studioUrl = !isSample && isAllowedStudioUrl(event.url) ? event.url : '';
   const videoTitle = typeof props.videoTitle === 'string' ? props.videoTitle : event.title;
   const channelTitle = typeof props.channelTitle === 'string' ? props.channelTitle : '';
   const timeText = event.start
@@ -43,24 +93,35 @@ function showEventSheet(event) {
       })
     : '';
 
-  if (!sheetEl) {
-    sheetEl = createEl('div', 'yt-sheet');
-    sheetEl.setAttribute('role', 'dialog');
-    sheetEl.setAttribute('aria-label', 'Video details');
-    sheetEl.hidden = true;
-    document.body.appendChild(sheetEl);
+  ensureEventModal();
+  if (!lastFocusedEl && document.activeElement instanceof HTMLElement) {
+    lastFocusedEl = document.activeElement;
   }
 
   const color = event.backgroundColor || event.borderColor;
   if (color) sheetEl.style.setProperty('--ch-color', color);
 
-  const info = createEl('div', 'yt-sheet-info');
-  info.append(
-    createEl('div', 'yt-sheet-title', videoTitle),
-    createEl('div', 'yt-sheet-meta', [timeText, channelTitle].filter(Boolean).join(' · '))
-  );
+  const head = createEl('div', 'yt-modal-head');
+  const badge = createEl('span', isSample ? 'yt-modal-badge is-sample' : 'yt-modal-badge', isSample ? 'Sample data' : 'Scheduled');
+  const closeIconBtn = createEl('button', 'btn btn-icon yt-modal-close');
+  closeIconBtn.type = 'button';
+  closeIconBtn.setAttribute('aria-label', 'Close');
+  closeIconBtn.appendChild(createCloseIcon());
+  closeIconBtn.addEventListener('click', hideEventSheet);
+  head.append(badge, closeIconBtn);
 
-  const actions = createEl('div', 'yt-sheet-actions');
+  const info = createEl('div', 'yt-modal-body');
+  info.append(
+    createEl('div', 'yt-modal-title', videoTitle),
+    createEl('div', 'yt-modal-meta', [timeText, channelTitle].filter(Boolean).join(' · '))
+  );
+  if (isSample) {
+    info.appendChild(
+      createEl('div', 'yt-modal-note', 'Sign in with Google to view your real videos and open them in YouTube Studio.')
+    );
+  }
+
+  const actions = createEl('div', 'yt-modal-actions');
   if (studioUrl) {
     const openLink = createEl('a', 'btn btn-sheet-open', 'Open in YouTube Studio');
     openLink.href = studioUrl;
@@ -70,13 +131,10 @@ function showEventSheet(event) {
     actions.appendChild(openLink);
   }
 
-  const closeBtn = createEl('button', 'btn', 'Close');
-  closeBtn.type = 'button';
-  closeBtn.addEventListener('click', hideEventSheet);
-  actions.appendChild(closeBtn);
-
-  sheetEl.replaceChildren(info, actions);
+  sheetEl.replaceChildren(head, info, ...(actions.childNodes.length ? [actions] : []));
+  sheetBackdropEl.hidden = false;
   sheetEl.hidden = false;
+  closeIconBtn.focus();
 }
 
 function ensureTooltip() {
@@ -113,9 +171,10 @@ function hideTooltip() {
   if (tooltipEl) tooltipEl.hidden = true;
 }
 
-function createThumbnail(url, alt) {
+function createThumbnail(url, alt, isSample = false) {
   const box = createEl('div', 'yt-thumb');
-  if (isAllowedThumbnailUrl(url)) {
+  const allowed = isSample ? isAllowedSampleThumbnail(url) : isAllowedThumbnailUrl(url);
+  if (allowed) {
     const img = createEl('img');
     img.src = url;
     img.alt = alt;
@@ -129,12 +188,13 @@ function createThumbnail(url, alt) {
 
 function renderEventContent(arg) {
   const props = arg.event.extendedProps || {};
+  const isSample = props.isSample === true;
   const videoTitle = typeof props.videoTitle === 'string' ? props.videoTitle : arg.event.title;
   const channelTitle = typeof props.channelTitle === 'string' ? props.channelTitle : '';
   const thumbnail = typeof props.thumbnail === 'string' ? props.thumbnail : '';
 
   const isList = arg.view.type === 'listMonth';
-  const studioUrl = isList && isAllowedStudioUrl(arg.event.url) ? arg.event.url : '';
+  const studioUrl = isList && !isSample && isAllowedStudioUrl(arg.event.url) ? arg.event.url : '';
   const wrap = createEl(studioUrl ? 'a' : 'div');
   if (studioUrl) {
     wrap.href = studioUrl;
@@ -157,7 +217,7 @@ function renderEventContent(arg) {
     );
   }
 
-  wrap.append(createThumbnail(thumbnail, videoTitle), meta);
+  wrap.append(createThumbnail(thumbnail, videoTitle, isSample), meta);
   return { domNodes: [wrap] };
 }
 
@@ -202,6 +262,17 @@ function scrollToEarliestInWeek(calendar) {
   if (viewType !== 'timeGridWeek' && viewType !== 'timeGridThreeDay') return;
 
   const { activeStart, activeEnd } = calendar.view;
+  const now = new Date();
+
+  // When today is shown, scroll near the current time so the red now-indicator is visible.
+  if (now >= activeStart && now < activeEnd) {
+    const paddedNow = Math.max(0, now.getHours() * 60 + now.getMinutes() - 60);
+    const hh = String(Math.floor(paddedNow / 60)).padStart(2, '0');
+    const mm = String(paddedNow % 60).padStart(2, '0');
+    calendar.scrollToTime(`${hh}:${mm}:00`);
+    return;
+  }
+
   let earliestMinutes = null;
 
   for (const ev of calendar.getEvents()) {
@@ -241,13 +312,21 @@ function bindEventPresentation(info) {
   info.el.addEventListener('focus', () => showTooltip(info.el, tooltipText));
   info.el.addEventListener('blur', hideTooltip);
 
-  // In list view, allow tapping anywhere on the row (time, dot, padding) to open Studio.
-  if (info.view.type === 'listMonth' && isAllowedStudioUrl(info.event.url)) {
-    info.el.addEventListener('click', e => {
-      if (e.target.closest('a')) return;
-      hideTooltip();
-      window.open(info.event.url, '_blank', 'noopener,noreferrer');
-    });
+  // In list view, allow tapping anywhere on the row (time, dot, padding).
+  // Sample videos open the sample notice sheet instead of YouTube Studio.
+  if (info.view.type === 'listMonth') {
+    if (props.isSample === true) {
+      info.el.addEventListener('click', () => {
+        hideTooltip();
+        showEventSheet(info.event);
+      });
+    } else if (isAllowedStudioUrl(info.event.url)) {
+      info.el.addEventListener('click', e => {
+        if (e.target.closest('a')) return;
+        hideTooltip();
+        window.open(info.event.url, '_blank', 'noopener,noreferrer');
+      });
+    }
   }
 }
 
@@ -267,6 +346,12 @@ export function createCalendar(container) {
   const calendar = new window.FullCalendar.Calendar(container, {
     initialView: isMobile() ? 'listMonth' : 'timeGridWeek',
     views: {
+      // Rolling 7-day planner starting today (no blank past days in the first columns).
+      timeGridWeek: {
+        type: 'timeGrid',
+        duration: { days: 7 },
+        buttonText: 'Week'
+      },
       timeGridThreeDay: {
         type: 'timeGrid',
         duration: { days: 3 },
@@ -308,6 +393,10 @@ export function createCalendar(container) {
     eventClick: info => {
       info.jsEvent.preventDefault();
       hideTooltip();
+      if (info.event.extendedProps?.isSample === true) {
+        showEventSheet(info.event);
+        return;
+      }
       if (info.view.type !== 'listMonth' && isTouchLayout()) {
         showEventSheet(info.event);
         return;
