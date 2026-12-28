@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-The `production` branch (`https://postcalendar.online`) and `main` (`v1-vanilla`) receive security fixes.
+The `main` branch (`https://postcalendar.online`) receives security fixes. The legacy `old-main` branch (`v1-vanilla` tag) is archived for reference only.
 
 ## Security design
 

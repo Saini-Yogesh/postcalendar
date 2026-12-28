@@ -26,7 +26,6 @@ Requires Node.js 20+ and a Google OAuth 2.0 Web Client ID (no client secret).
 ```bash
 git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git
 cd YOUR-REPO
-git checkout production
 cp .env.example .env
 # Set VITE_GOOGLE_CLIENT_ID in .env
 npm ci

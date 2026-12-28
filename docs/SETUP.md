@@ -1,14 +1,14 @@
 # PostCalendar Setup & Deployment Guide
 
-Deploy **PostCalendar** (`https://postcalendar.online`) from the `production` branch using React + Vite and Vercel. No backend server and no client secret are required.
+Deploy **PostCalendar** (`https://postcalendar.online`) from the `main` branch using React + Vite and Vercel. No backend server and no client secret are required.
 
-> Branch layout: `main` (`v1-vanilla` tag) stays on GitHub Pages. `production` hosts the React + Vite app deployed to Vercel.
+> Branch layout: `main` hosts the React + Vite app deployed to Vercel. The legacy vanilla app is archived on `old-main` (`v1-vanilla` tag).
 
 ## 1. Prerequisites
 
 - [Node.js](https://nodejs.org/) 20 or newer
 - A Google account
-- A Vercel account (for hosting `production`)
+- A Vercel account (for hosting `main`)
 
 ## 2. Google Cloud setup
 
@@ -30,7 +30,6 @@ Deploy **PostCalendar** (`https://postcalendar.online`) from the `production` br
 ```bash
 git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git
 cd YOUR-REPO
-git checkout production
 cp .env.example .env
 # Edit .env and set: VITE_GOOGLE_CLIENT_ID=YOUR_CLIENT_ID.apps.googleusercontent.com
 npm ci
@@ -48,10 +47,10 @@ npm run build
 npm run preview
 ```
 
-## 4. Deploy to Vercel (`production` branch)
+## 4. Deploy to Vercel (`main` branch)
 
 1. Import the repository into [Vercel](https://vercel.com/).
-2. In **Project Settings → Git**, set **Production Branch** to `production`.
+2. In **Project Settings → Git**, confirm **Production Branch** is `main`.
 3. Confirm build settings (also defined in `vercel.json`):
    - **Framework Preset:** Vite
    - **Build Command:** `npm run build` (runs `vite build` and `node scripts/prerender.mjs` to prerender `privacy.html`, `help.html`, and `faq.html` from the single `index.html` source)
@@ -60,7 +59,7 @@ npm run preview
    - **Name:** `VITE_GOOGLE_CLIENT_ID`
    - **Value:** `YOUR_CLIENT_ID.apps.googleusercontent.com`
    - Apply to **Production**, **Preview**, and **Development** as needed.
-5. Deploy. Every push to `production` automatically builds and deploys to Vercel.
+5. Deploy. Every push to `main` automatically builds and deploys to Vercel.
 
 ## 5. Custom domain & DNS (`postcalendar.online`)
 
@@ -79,9 +78,7 @@ Never commit `.env`.
 
 ## 7. GitHub Actions CI
 
-On the `production` branch, `.github/workflows/ci.yml` runs on pushes/PRs to `production` with read-only permissions (`contents: read`): `npm ci`, `npm run lint`, `npm test`, and `npm run build`.
-
-GitHub Pages deployment remains exclusively on `main`.
+On the `main` branch, `.github/workflows/ci.yml` runs on pushes/PRs to `main` with read-only permissions (`contents: read`): `npm ci`, `npm run lint`, `npm test`, and `npm run build`.
 
 ## 8. Troubleshooting
 
