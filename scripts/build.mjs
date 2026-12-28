@@ -10,7 +10,8 @@ const PORT = 5500;
 const DEFAULT_SITE_URL = `http://localhost:${PORT}`;
 
 const PUBLIC_FILES = ['index.html', 'privacy.html', 'help.html', 'faq.html', 'favicon.png'];
-const PUBLIC_DIRS = ['css', 'js', 'assets'];
+const PUBLIC_DIRS = ['css', 'js'];
+const PUBLIC_ASSETS = ['og-image.png'];
 const EXCLUDED_JS = new Set(['config.js', 'config.example.js']);
 const HTML_TEMPLATE_FILES = new Set(['index.html', 'privacy.html', 'help.html', 'faq.html']);
 
@@ -152,6 +153,17 @@ function build() {
     const src = path.join(ROOT_DIR, dir);
     const exclude = dir === 'js' ? EXCLUDED_JS : new Set();
     copyDirectory(src, path.join(DIST_DIR, dir), exclude);
+  }
+
+  const assetsDest = path.join(DIST_DIR, 'assets');
+  fs.mkdirSync(assetsDest, { recursive: true });
+  for (const asset of PUBLIC_ASSETS) {
+    const src = path.join(ROOT_DIR, 'assets', asset);
+    if (!fs.existsSync(src)) {
+      console.error(`Error: Missing required asset file: assets/${asset}`);
+      process.exit(1);
+    }
+    fs.copyFileSync(src, path.join(assetsDest, asset));
   }
 
   const configContent = [

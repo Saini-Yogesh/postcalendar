@@ -19,6 +19,21 @@ A static, browser-based calendar that shows your upcoming scheduled YouTube vide
 - **Responsive & accessible:** Opens in List view below `768px`, uses `44px` touch targets, keyboard focus indicators, and live status messages.
 - **Built-in help pages:** Dedicated [FAQ](faq.html), [Sign-in help](help.html), and [Privacy Policy](privacy.html) pages.
 
+## Demo
+
+[Watch the demo video](assets/youtube-calendar-demo.mp4)
+
+## Screenshots
+
+### Week view
+![YouTube Schedule Calendar week view showing sample scheduled videos with thumbnails and channel colors](assets/screenshot-week.png)
+
+### Month view
+![YouTube Schedule Calendar month view showing sample scheduled videos across multiple days](assets/screenshot-month.png)
+
+### List view
+![YouTube Schedule Calendar list view showing sample upcoming uploads ordered by date and time](assets/screenshot-list.png)
+
 ## Quick start
 
 Requires Node.js 20+ and a Google OAuth 2.0 Web Client ID (no client secret).
@@ -38,7 +53,11 @@ Open `http://localhost:5500`.
 ```text
 .
 ├── .github/workflows/deploy.yml   # GitHub Pages deployment workflow
-├── assets/og-image.png            # 1200x630 social preview (sample data only)
+├── assets/
+│   ├── og-image.png               # 1200x630 social preview (sample data only)
+│   ├── screenshot-list.png        # List view screenshot (sample data)
+│   ├── screenshot-month.png       # Month view screenshot (sample data)
+│   └── screenshot-week.png        # Week view screenshot (sample data)
 ├── css/style.css                  # Theme tokens & responsive styles
 ├── docs/SETUP.md                  # Full setup, deploy & troubleshooting guide
 ├── js/
