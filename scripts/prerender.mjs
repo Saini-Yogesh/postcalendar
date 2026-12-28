@@ -13,21 +13,21 @@ const PAGE_META = [
     title: 'Privacy Policy — PostCalendar',
     description:
       'Learn what data PostCalendar reads, what is stored in your browser, and how to revoke access.',
-    canonical: 'https://postcalendar.online/privacy.html'
+    canonical: 'https://postcalendar.online/privacy'
   },
   {
     name: 'help',
     title: 'Sign-in Help — PostCalendar',
     description:
       'Simple guide to common Google sign-in and YouTube API errors in PostCalendar.',
-    canonical: 'https://postcalendar.online/help.html'
+    canonical: 'https://postcalendar.online/help'
   },
   {
     name: 'faq',
     title: 'Frequently asked questions — PostCalendar',
     description:
       'Direct answers about PostCalendar: how it works, privacy, multiple channels, mobile support, and sign-in help.',
-    canonical: 'https://postcalendar.online/faq.html'
+    canonical: 'https://postcalendar.online/faq'
   }
 ];
 
@@ -64,6 +64,7 @@ function buildPageHtml(templateHtml, meta, renderedBody) {
     )
     .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
     .replace(/\s*<script src="https:\/\/accounts\.google\.com\/gsi\/client"[^>]*><\/script>/, '')
+    .replace(/\s*<noscript>[\s\S]*?<\/noscript>/, '')
     .replace('<body class="app-body">', '<body>')
     .replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${renderedBody}</div>`);
 }

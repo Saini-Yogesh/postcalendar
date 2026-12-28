@@ -85,7 +85,7 @@ GitHub Pages deployment remains exclusively on `main`.
 
 ## 8. Troubleshooting
 
-For Google popup, permission, testing-mode, and daily API limit errors, see [help.html](../help.html).
+For Google popup, permission, testing-mode, and daily API limit errors, see [`/help`](https://postcalendar.online/help) (or `http://localhost:5500/help` locally). Old `.html` URLs redirect automatically on Vercel (`cleanUrls: true`, `trailingSlash: false`).
 
 | Problem | Fix |
 | --- | --- |

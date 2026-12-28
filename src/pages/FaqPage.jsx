@@ -58,7 +58,7 @@ export function FaqPage() {
             The app reads only your channel info and future scheduled videos using the{' '}
             <code>youtube.readonly</code> scope. Access tokens stay in memory only, calendar entries
             stay in this tab&rsquo;s <code>sessionStorage</code>, and your theme choice is saved in{' '}
-            <code>localStorage</code>. See the <a href="privacy.html">Privacy Policy</a> for full
+            <code>localStorage</code>. See the <a href="/privacy">Privacy Policy</a> for full
             details.
           </p>
         </details>
@@ -76,7 +76,7 @@ export function FaqPage() {
           <p>
             Click <strong>Sign out</strong> in the header to revoke active tokens and clear this
             tab&rsquo;s saved calendar data. You can also remove access from your Google Account
-            permissions page; see the <a href="privacy.html">Privacy Policy</a> for the direct link.
+            permissions page; see the <a href="/privacy">Privacy Policy</a> for the direct link.
           </p>
         </details>
       </section>
@@ -113,7 +113,7 @@ export function FaqPage() {
         <details className="faq-item">
           <summary>What if I have a sign-in problem?</summary>
           <p>
-            Check the <a href="help.html">Sign-in help</a> page for plain-English explanations of
+            Check the <a href="/help">Sign-in help</a> page for plain-English explanations of
             popup, permission, testing-mode, and quota messages.
           </p>
         </details>

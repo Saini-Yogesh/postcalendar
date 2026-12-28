@@ -1,17 +1,25 @@
 import { describe, expect, it } from 'vitest';
+import { HELP_URL_DAILY_LIMIT } from '../constants/app.js';
 import { renderPage } from '../entry-prerender.jsx';
 
 describe('prerendered pages', () => {
-  it('renders privacy, help (#daily-limit), and FAQ HTML with shared PageLayout', () => {
+  it('renders privacy, help (#daily-limit), and FAQ HTML with clean URLs', () => {
+    expect(HELP_URL_DAILY_LIMIT).toBe('/help#daily-limit');
+
     const privacy = renderPage('privacy');
     expect(privacy).toContain('<h1>Privacy Policy</h1>');
     expect(privacy).toContain('youtube.readonly');
-    expect(privacy).toContain('Back to calendar');
+    expect(privacy).toContain('href="/"');
+    expect(privacy).toContain('href="/faq"');
+    expect(privacy).toContain('href="/privacy"');
+    expect(privacy).toContain('href="/help"');
+    expect(privacy).not.toContain('.html"');
 
     const help = renderPage('help');
     expect(help).toContain('<h1>Sign-in Help</h1>');
     expect(help).toContain('id="daily-limit"');
     expect(help).toContain('href="#daily-limit"');
+    expect(help).not.toContain('.html"');
 
     const faq = renderPage('faq');
     expect(faq).toContain('<h1>Frequently asked questions</h1>');
@@ -19,5 +27,8 @@ describe('prerendered pages', () => {
     expect(faq).toContain('Privacy and security');
     expect(faq).toContain('Calendar');
     expect(faq).toContain('Troubleshooting');
+    expect(faq).toContain('href="/privacy"');
+    expect(faq).toContain('href="/help"');
+    expect(faq).not.toContain('.html"');
   });
 });

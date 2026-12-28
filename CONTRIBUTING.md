@@ -12,7 +12,7 @@ Follow [docs/SETUP.md](docs/SETUP.md) to configure `.env` (`VITE_GOOGLE_CLIENT_I
 - Keep API calls inside `src/services/`, shared state in `src/hooks/`, and small single-purpose UI components in `src/components/` and `src/features/`.
 - **Never use `dangerouslySetInnerHTML`, `innerHTML`, or inline scripts.** Keep the strict CSP in `vercel.json` intact.
 - **Privacy & security:** Never commit `.env`, client secrets, real channel names, video titles, personal emails, or real screenshots. Use placeholders such as `YOUR_CLIENT_ID` and `YOUR-USERNAME`.
-- Keep static pages (`privacy.html`, `help.html`, `faq.html`) and the home page intro readable without JavaScript.
+- Keep prerendered clean-URL pages (`/privacy`, `/help`, `/faq`) and the home page intro readable without JavaScript.
 - Keep changes accessible (keyboard focus, ARIA labels, contrast in both themes, `44px` touch targets).
 
 ## Before committing / opening a pull request

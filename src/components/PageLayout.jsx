@@ -14,7 +14,7 @@ export function PageLayout({ children }) {
           <span className="brand-title">{APP_NAME}</span>
         </div>
         <div className="header-actions">
-          <a className="btn" href="index.html">
+          <a className="btn" href="/">
             &larr; Back to calendar
           </a>
           <ThemeToggle theme={theme} onToggle={toggleTheme} />

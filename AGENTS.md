@@ -5,4 +5,4 @@
 3. Never use `dangerouslySetInnerHTML`, `innerHTML`, `eval`, or inline scripts. Keep the strict CSP in `vercel.json` intact.
 4. Keep `main` (`v1-vanilla`) untouched when working on `production`, and never force-push or push without explicit approval.
 5. Never mark an unexecuted check as PASS.
-6. On `production`, keep `index.html` as the only source HTML file; `privacy.html`, `help.html`, and `faq.html` are React components prerendered at build time via `scripts/prerender.mjs`.
+6. On `production`, keep `index.html` as the only source HTML file; `privacy.html`, `help.html`, and `faq.html` are React components prerendered at build time via `scripts/prerender.mjs` and served at clean URLs (`/privacy`, `/help`, `/faq`).
