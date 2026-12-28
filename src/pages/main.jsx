@@ -1,36 +1,39 @@
-import { StrictMode } from 'react';
+import { StrictMode, Suspense, lazy } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
-import { App } from '../App.jsx';
 import { ErrorBoundary } from '../components/ErrorBoundary.jsx';
-import { FaqPage } from './FaqPage.jsx';
-import { HelpPage } from './HelpPage.jsx';
-import { PrivacyPage } from './PrivacyPage.jsx';
 import '../styles/global.css';
 
-const STATIC_PAGES = {
-  '/privacy.html': PrivacyPage,
-  '/help.html': HelpPage,
-  '/faq.html': FaqPage
+const STATIC_PAGE_LOADERS = {
+  '/privacy': () => import('./PrivacyPage.jsx').then(m => ({ default: m.PrivacyPage })),
+  '/help': () => import('./HelpPage.jsx').then(m => ({ default: m.HelpPage })),
+  '/faq': () => import('./FaqPage.jsx').then(m => ({ default: m.FaqPage }))
 };
 
 const rootEl = document.getElementById('root');
-const StaticPage = STATIC_PAGES[window.location.pathname];
+const normalizedPath = window.location.pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
+const loadStaticPage = STATIC_PAGE_LOADERS[normalizedPath];
 
-if (StaticPage) {
+if (loadStaticPage) {
   document.body.classList.remove('app-body');
+  const StaticPage = lazy(loadStaticPage);
   hydrateRoot(
     rootEl,
     <StrictMode>
       <ErrorBoundary>
-        <StaticPage />
+        <Suspense fallback={null}>
+          <StaticPage />
+        </Suspense>
       </ErrorBoundary>
     </StrictMode>
   );
 } else {
+  const LazyApp = lazy(() => import('../App.jsx').then(m => ({ default: m.App })));
   createRoot(rootEl).render(
     <StrictMode>
       <ErrorBoundary>
-        <App />
+        <Suspense fallback={null}>
+          <LazyApp />
+        </Suspense>
       </ErrorBoundary>
     </StrictMode>
   );

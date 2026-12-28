@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import listPlugin from '@fullcalendar/list';
@@ -8,8 +8,11 @@ import { getTargetScrollTime } from '../../utils/dates.js';
 import { createChevronSvg } from '../../utils/icons.js';
 import { isAllowedStudioUrl } from '../../utils/validation.js';
 import { EventCard } from './EventCard.jsx';
-import { EventModal } from './EventModal.jsx';
 import { Tooltip } from './Tooltip.jsx';
+
+const EventModal = lazy(() =>
+  import('./EventModal.jsx').then(module => ({ default: module.EventModal }))
+);
 
 const PLUGINS = [dayGridPlugin, timeGridPlugin, listPlugin];
 const VIEWS = {
@@ -211,7 +214,11 @@ export function CalendarView({ events, onSignIn }) {
         eventClick={handleEventClick}
       />
       <Tooltip target={tooltip.target} text={tooltip.text} />
-      <EventModal event={selectedEvent} onClose={closeModal} onSignIn={onSignIn} />
+      {selectedEvent ? (
+        <Suspense fallback={null}>
+          <EventModal event={selectedEvent} onClose={closeModal} onSignIn={onSignIn} />
+        </Suspense>
+      ) : null}
     </div>
   );
 }

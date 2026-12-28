@@ -1,5 +1,4 @@
 export const APP_NAME = 'PostCalendar';
-export const SITE_URL = 'https://postcalendar.online';
 
 export const YOUTUBE_READONLY_SCOPE = 'https://www.googleapis.com/auth/youtube.readonly';
 export const SESSION_STORAGE_KEY = 'postcalendar_session_v1';
@@ -20,4 +19,4 @@ export const TIME_FORMAT = {
   hour12: true
 };
 
-export const HELP_URL_DAILY_LIMIT = 'help.html#daily-limit';
+export const HELP_URL_DAILY_LIMIT = '/help#daily-limit';
