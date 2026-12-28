@@ -20,10 +20,7 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       input: {
-        main: resolve(rootDir, 'index.html'),
-        privacy: resolve(rootDir, 'privacy.html'),
-        help: resolve(rootDir, 'help.html'),
-        faq: resolve(rootDir, 'faq.html')
+        main: resolve(rootDir, 'index.html')
       }
     }
   },

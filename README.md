@@ -16,7 +16,7 @@ See upcoming scheduled YouTube videos across multiple channels in one client-sid
 - **Automatic sample preview:** Shows future-only sample videos across two placeholder channels when signed out (no API calls, no storage, no Studio redirects). Signing in replaces sample data with your real schedule.
 - **Light & dark theme:** Follows system preference by default, applies before first paint, toggles with inline SVG icons, and saves preference in `localStorage`.
 - **Session restore & Refresh:** Restores real events from `sessionStorage` per tab; **Refresh** preserves existing events on error.
-- **Static no-JS pages:** [FAQ](faq.html), [Sign-in help](help.html) (including `#daily-limit`), and [Privacy Policy](privacy.html) are readable without JavaScript.
+- **Prerendered static pages:** `index.html` is the only source HTML file. [FAQ](faq.html), [Sign-in help](help.html) (including `#daily-limit`), and [Privacy Policy](privacy.html) are React pages sharing `PageLayout` (`Header` and `Footer`), prerendered into `dist/` at build time so their full text is readable without JavaScript.
 - **Security:** Tokens in memory only, no client secret, no backend, no analytics, strict CSP & security headers in `vercel.json`.
 
 ## Quick start
@@ -38,7 +38,7 @@ Open `http://localhost:5500`.
 ## Scripts
 
 - `npm run dev` — Start Vite dev server on `http://localhost:5500`
-- `npm run build` — Build production bundle into `dist/`
+- `npm run build` — Build production bundle and prerender `privacy.html`, `help.html`, and `faq.html` into `dist/`
 - `npm run preview` — Preview `dist/` locally on `http://localhost:5500`
 - `npm run lint` — Run ESLint
 - `npm test` — Run Vitest unit tests

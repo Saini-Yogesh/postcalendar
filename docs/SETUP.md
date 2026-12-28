@@ -54,7 +54,7 @@ npm run preview
 2. In **Project Settings → Git**, set **Production Branch** to `production`.
 3. Confirm build settings (also defined in `vercel.json`):
    - **Framework Preset:** Vite
-   - **Build Command:** `npm run build`
+   - **Build Command:** `npm run build` (runs `vite build` and `node scripts/prerender.mjs` to prerender `privacy.html`, `help.html`, and `faq.html` from the single `index.html` source)
    - **Output Directory:** `dist`
 4. Add environment variable under **Settings → Environment Variables**:
    - **Name:** `VITE_GOOGLE_CLIENT_ID`
