@@ -12,6 +12,72 @@ const TIME_FORMAT = {
 };
 
 let tooltipEl = null;
+let sheetEl = null;
+
+function isTouchLayout() {
+  return (
+    window.innerWidth < MOBILE_BREAKPOINT ||
+    Boolean(window.matchMedia?.('(pointer: coarse)').matches)
+  );
+}
+
+function hideEventSheet() {
+  if (sheetEl) {
+    sheetEl.hidden = true;
+    sheetEl.replaceChildren();
+  }
+}
+
+function showEventSheet(event) {
+  const studioUrl = isAllowedStudioUrl(event.url) ? event.url : '';
+  const props = event.extendedProps || {};
+  const videoTitle = typeof props.videoTitle === 'string' ? props.videoTitle : event.title;
+  const channelTitle = typeof props.channelTitle === 'string' ? props.channelTitle : '';
+  const timeText = event.start
+    ? event.start.toLocaleString(undefined, {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit'
+      })
+    : '';
+
+  if (!sheetEl) {
+    sheetEl = createEl('div', 'yt-sheet');
+    sheetEl.setAttribute('role', 'dialog');
+    sheetEl.setAttribute('aria-label', 'Video details');
+    sheetEl.hidden = true;
+    document.body.appendChild(sheetEl);
+  }
+
+  const color = event.backgroundColor || event.borderColor;
+  if (color) sheetEl.style.setProperty('--ch-color', color);
+
+  const info = createEl('div', 'yt-sheet-info');
+  info.append(
+    createEl('div', 'yt-sheet-title', videoTitle),
+    createEl('div', 'yt-sheet-meta', [timeText, channelTitle].filter(Boolean).join(' · '))
+  );
+
+  const actions = createEl('div', 'yt-sheet-actions');
+  if (studioUrl) {
+    const openLink = createEl('a', 'btn btn-sheet-open', 'Open in YouTube Studio');
+    openLink.href = studioUrl;
+    openLink.target = '_blank';
+    openLink.rel = 'noopener noreferrer';
+    openLink.addEventListener('click', hideEventSheet);
+    actions.appendChild(openLink);
+  }
+
+  const closeBtn = createEl('button', 'btn', 'Close');
+  closeBtn.type = 'button';
+  closeBtn.addEventListener('click', hideEventSheet);
+  actions.appendChild(closeBtn);
+
+  sheetEl.replaceChildren(info, actions);
+  sheetEl.hidden = false;
+}
 
 function ensureTooltip() {
   if (tooltipEl) return tooltipEl;
@@ -67,10 +133,17 @@ function renderEventContent(arg) {
   const channelTitle = typeof props.channelTitle === 'string' ? props.channelTitle : '';
   const thumbnail = typeof props.thumbnail === 'string' ? props.thumbnail : '';
 
-  const wrap = createEl('div');
+  const isList = arg.view.type === 'listMonth';
+  const studioUrl = isList && isAllowedStudioUrl(arg.event.url) ? arg.event.url : '';
+  const wrap = createEl(studioUrl ? 'a' : 'div');
+  if (studioUrl) {
+    wrap.href = studioUrl;
+    wrap.target = '_blank';
+    wrap.rel = 'noopener noreferrer';
+  }
   const meta = createEl('div', 'yt-meta');
 
-  if (arg.view.type === 'listMonth') {
+  if (isList) {
     wrap.className = 'yt-ev yt-ev-list';
     meta.append(
       createEl('div', 'yt-title', videoTitle),
@@ -124,7 +197,9 @@ function applyToolbarAccessibility(container) {
 }
 
 function scrollToEarliestInWeek(calendar) {
-  if (!calendar || calendar.view.type !== 'timeGridWeek') return;
+  if (!calendar) return;
+  const viewType = calendar.view.type;
+  if (viewType !== 'timeGridWeek' && viewType !== 'timeGridThreeDay') return;
 
   const { activeStart, activeEnd } = calendar.view;
   let earliestMinutes = null;
@@ -165,6 +240,15 @@ function bindEventPresentation(info) {
   info.el.addEventListener('mouseleave', hideTooltip);
   info.el.addEventListener('focus', () => showTooltip(info.el, tooltipText));
   info.el.addEventListener('blur', hideTooltip);
+
+  // In list view, allow tapping anywhere on the row (time, dot, padding) to open Studio.
+  if (info.view.type === 'listMonth' && isAllowedStudioUrl(info.event.url)) {
+    info.el.addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      hideTooltip();
+      window.open(info.event.url, '_blank', 'noopener,noreferrer');
+    });
+  }
 }
 
 export function createCalendar(container) {
@@ -172,10 +256,23 @@ export function createCalendar(container) {
     throw new Error('Calendar library failed to load. Check your connection and reload the page.');
   }
 
-  const initialView = window.innerWidth < MOBILE_BREAKPOINT ? 'listMonth' : 'timeGridWeek';
+  const mobileQuery = window.matchMedia ? window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`) : null;
+  const isMobile = () => (mobileQuery ? mobileQuery.matches : window.innerWidth < MOBILE_BREAKPOINT);
+  const toolbarForViewport = mobile => ({
+    left: 'prev,next today',
+    center: 'title',
+    right: mobile ? 'dayGridMonth,timeGridThreeDay,listMonth' : 'dayGridMonth,timeGridWeek,listMonth'
+  });
 
   const calendar = new window.FullCalendar.Calendar(container, {
-    initialView,
+    initialView: isMobile() ? 'listMonth' : 'timeGridWeek',
+    views: {
+      timeGridThreeDay: {
+        type: 'timeGrid',
+        duration: { days: 3 },
+        buttonText: '3 Days'
+      }
+    },
     buttonIcons: false,
     buttonText: {
       prev: '',
@@ -190,11 +287,7 @@ export function createCalendar(container) {
       next: 'Next',
       today: 'Today'
     },
-    headerToolbar: {
-      left: 'prev,next today',
-      center: 'title',
-      right: 'dayGridMonth,timeGridWeek,listMonth'
-    },
+    headerToolbar: toolbarForViewport(isMobile()),
     allDaySlot: false,
     slotMinTime: '00:00:00',
     slotMaxTime: '24:00:00',
@@ -209,20 +302,40 @@ export function createCalendar(container) {
     datesSet: () => {
       applyToolbarAccessibility(container);
       hideTooltip();
+      hideEventSheet();
       scrollToEarliestInWeek(calendar);
     },
     eventClick: info => {
       info.jsEvent.preventDefault();
       hideTooltip();
+      if (info.view.type !== 'listMonth' && isTouchLayout()) {
+        showEventSheet(info.event);
+        return;
+      }
       if (isAllowedStudioUrl(info.event.url)) {
         window.open(info.event.url, '_blank', 'noopener,noreferrer');
       }
     }
   });
 
+  if (mobileQuery && typeof mobileQuery.addEventListener === 'function') {
+    mobileQuery.addEventListener('change', e => {
+      calendar.setOption('headerToolbar', toolbarForViewport(e.matches));
+      if (e.matches && calendar.view.type === 'timeGridWeek') {
+        calendar.changeView('timeGridThreeDay');
+      } else if (!e.matches && calendar.view.type === 'timeGridThreeDay') {
+        calendar.changeView('timeGridWeek');
+      }
+      applyToolbarAccessibility(container);
+    });
+  }
+
   window.addEventListener('scroll', hideTooltip, { passive: true, capture: true });
   window.addEventListener('keydown', e => {
-    if (e.key === 'Escape') hideTooltip();
+    if (e.key === 'Escape') {
+      hideTooltip();
+      hideEventSheet();
+    }
   });
 
   calendar.render();
