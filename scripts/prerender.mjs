@@ -13,21 +13,21 @@ const PAGE_META = [
     title: 'Privacy Policy — PostCalendar',
     description:
       'Learn what data PostCalendar reads, what is stored in your browser, and how to revoke access.',
-    canonical: 'https://postcalendar.online/privacy'
+    canonical: 'https://www.postcalendar.online/privacy'
   },
   {
     name: 'help',
     title: 'Sign-in Help — PostCalendar',
     description:
       'Simple guide to common Google sign-in and YouTube API errors in PostCalendar.',
-    canonical: 'https://postcalendar.online/help'
+    canonical: 'https://www.postcalendar.online/help'
   },
   {
     name: 'faq',
     title: 'Frequently asked questions — PostCalendar',
     description:
       'Direct answers about PostCalendar: how it works, privacy, multiple channels, mobile support, and sign-in help.',
-    canonical: 'https://postcalendar.online/faq'
+    canonical: 'https://www.postcalendar.online/faq'
   }
 ];
 
