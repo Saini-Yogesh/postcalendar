@@ -7,7 +7,7 @@ export default [
   { ignores: ['dist/**', 'node_modules/**', 'public/theme-init.js'] },
   js.configs.recommended,
   {
-    files: ['src/**/*.{js,jsx}', 'vite.config.js', 'eslint.config.js'],
+    files: ['src/**/*.{js,jsx}', 'scripts/**/*.mjs', 'vite.config.js', 'eslint.config.js'],
     languageOptions: {
       ecmaVersion: 2024,
       sourceType: 'module',

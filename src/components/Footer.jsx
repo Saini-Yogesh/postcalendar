@@ -1,8 +1,7 @@
-import { DISCLAIMER_TEXT } from '../constants/app.js';
-
-export function Footer() {
+export function Footer({ showCalendarLink = false }) {
   return (
     <footer className="app-footer">
+      {showCalendarLink ? <a href="index.html">Calendar</a> : null}
       <a href="faq.html">FAQ</a>
       <a href="privacy.html">Privacy Policy</a>
       <a href="help.html">Sign-in help</a>
@@ -12,7 +11,6 @@ export function Footer() {
       <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
         Google Privacy Policy
       </a>
-      <span className="footer-disclaimer">{DISCLAIMER_TEXT}</span>
     </footer>
   );
 }

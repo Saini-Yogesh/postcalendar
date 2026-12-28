@@ -1,6 +1,5 @@
 export const APP_NAME = 'PostCalendar';
 export const SITE_URL = 'https://postcalendar.online';
-export const DISCLAIMER_TEXT = 'Not affiliated with or endorsed by YouTube.';
 
 export const YOUTUBE_READONLY_SCOPE = 'https://www.googleapis.com/auth/youtube.readonly';
 export const SESSION_STORAGE_KEY = 'postcalendar_session_v1';

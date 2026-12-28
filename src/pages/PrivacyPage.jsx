@@ -1,0 +1,92 @@
+import { PageLayout } from '../components/PageLayout.jsx';
+
+export function PrivacyPage() {
+  return (
+    <PageLayout>
+      <h1>Privacy Policy</h1>
+      <p className="policy-updated">Last updated: December 29, 2026</p>
+
+      <section className="policy-section">
+        <h2>What this app reads</h2>
+        <p>
+          When you sign in with Google, PostCalendar requests only the read-only scope{' '}
+          <code>https://www.googleapis.com/auth/youtube.readonly</code>. Using the YouTube Data API
+          v3 directly from your browser, it reads:
+        </p>
+        <ul>
+          <li>Your YouTube channel ID, channel title, and uploads playlist ID.</li>
+          <li>Video IDs from your uploads playlist.</li>
+          <li>
+            For videos with a future scheduled publish time: video title, thumbnail URL, and
+            scheduled publish date/time.
+          </li>
+        </ul>
+        <p>The app never edits, uploads, deletes, or comments on your videos or channel.</p>
+      </section>
+
+      <section className="policy-section">
+        <h2>What is stored in your browser</h2>
+        <ul>
+          <li>
+            <strong>No backend server:</strong> All API requests go directly from your browser to
+            Google. Nothing is sent to or stored by PostCalendar.
+          </li>
+          <li>
+            <strong>OAuth access tokens:</strong> Kept in memory only for the lifetime of the page
+            and never written to <code>sessionStorage</code>, <code>localStorage</code>, or cookies.
+          </li>
+          <li>
+            <strong>Calendar data:</strong> Fetched scheduled video details (channel ID, channel
+            title, color, video title, scheduled time, thumbnail URL, and YouTube Studio edit link)
+            are saved in your browser&apos;s <code>sessionStorage</code> so reloading this tab keeps
+            your calendar visible. Closing the tab clears <code>sessionStorage</code> automatically.
+          </li>
+          <li>
+            <strong>Theme preference:</strong> Your light or dark theme choice is saved in your
+            browser&apos;s <code>localStorage</code>. It contains no personal or account data.
+          </li>
+          <li>
+            <strong>No analytics or tracking:</strong> PostCalendar uses no analytics scripts or
+            third-party trackers.
+          </li>
+        </ul>
+      </section>
+
+      <section className="policy-section">
+        <h2>How to remove access</h2>
+        <ul>
+          <li>
+            Click <strong>Sign out</strong> in the app to revoke all active OAuth tokens and clear{' '}
+            <code>sessionStorage</code>.
+          </li>
+          <li>
+            You can also revoke access at any time from your{' '}
+            <a
+              href="https://myaccount.google.com/permissions"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google Account permissions
+            </a>{' '}
+            page.
+          </li>
+        </ul>
+      </section>
+
+      <section className="policy-section">
+        <h2>Third-party policies</h2>
+        <p>
+          By using PostCalendar, you also agree to the{' '}
+          <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">
+            YouTube Terms of Service
+          </a>
+          . Learn how Google handles your data in the{' '}
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+            Google Privacy Policy
+          </a>
+          .
+        </p>
+      </section>
+    </PageLayout>
+  );
+}

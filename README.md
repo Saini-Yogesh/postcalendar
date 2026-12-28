@@ -2,8 +2,6 @@
 
 See upcoming scheduled YouTube videos across multiple channels in one client-side calendar. Click any scheduled video to open it in YouTube Studio.
 
-> Not affiliated with or endorsed by YouTube.
-
 ![PostCalendar preview using sample data](public/og-image.png)
 
 ## Demo
