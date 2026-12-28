@@ -3,7 +3,6 @@ import { ApiError, fetchChannelIdentity, fetchScheduledVideos } from './api.js';
 import {
   forgetChannelToken,
   getChannelToken,
-  hasActiveTokens,
   rememberChannelToken,
   requestAccessToken,
   revokeAllTokens
@@ -49,11 +48,10 @@ function showError(err, fallback) {
 
 function updateUI() {
   const hasChannels = state.channels.length > 0;
-  const hasTokens = hasActiveTokens();
 
   elements.authLabel.textContent = hasChannels ? 'Add another channel' : 'Sign in with Google';
   elements.refreshBtn.hidden = !hasChannels || state.sampleMode;
-  elements.signoutBtn.hidden = (!hasChannels && !hasTokens) || state.sampleMode;
+  elements.signoutBtn.hidden = !hasChannels || state.sampleMode;
 
   setButtonsDisabled(actionButtons, state.busy);
 }
