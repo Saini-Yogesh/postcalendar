@@ -51,7 +51,7 @@ async function apiGet(token, path, params) {
     ) {
       throw new ApiError(
         'quota_exceeded',
-        'YouTube API daily quota has been used up. Please try again tomorrow.'
+        'Daily limit reached. Please try again later.'
       );
     }
     if (response.status === 403) {

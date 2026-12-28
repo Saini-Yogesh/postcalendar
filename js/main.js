@@ -32,7 +32,16 @@ const state = {
   calendar: null
 };
 
-const setStatus = (message, isError = false) => setStatusMessage(elements.status, message, isError);
+const setStatus = (message, isError = false, link = null) =>
+  setStatusMessage(elements.status, message, isError, link);
+
+function showError(err, fallback) {
+  if (err instanceof ApiError && err.code === 'quota_exceeded') {
+    setStatus(err.message, true, { href: 'help.html#daily-limit', text: 'Learn more' });
+    return;
+  }
+  setStatus(err instanceof Error ? err.message : fallback, true);
+}
 
 function updateUI() {
   const hasChannels = state.channels.length > 0;
@@ -84,7 +93,7 @@ async function handleAccessToken(token) {
     const verb = existing ? 'Updated' : 'Loaded';
     setStatus(`${verb} ${channelData.channelTitle}: ${channelData.events.length} scheduled`);
   } catch (err) {
-    setStatus(err instanceof Error ? err.message : 'Unexpected error while loading channel.', true);
+    showError(err, 'Unexpected error while loading channel.');
   } finally {
     setBusy(false);
   }
@@ -127,10 +136,11 @@ async function handleRefresh() {
   setBusy(false);
 
   if (lastError) {
-    setStatus(
-      needsSignIn ? 'Your Google session expired. Sign in again to refresh.' : lastError.message,
-      true
-    );
+    if (needsSignIn) {
+      setStatus('Your Google session expired. Sign in again to refresh.', true);
+    } else {
+      showError(lastError, 'Unexpected error while refreshing.');
+    }
     return;
   }
 
