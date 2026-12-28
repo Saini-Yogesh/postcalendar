@@ -91,12 +91,11 @@
   gap: 8px;
 }
 
-.actions .btn {
+.actions .primaryAction {
   flex: 1 1 auto;
+  width: 100%;
   min-height: 44px;
-}
-
-.primaryAction {
+  justify-content: center;
   background: var(--active-bg);
   border-color: var(--active-border);
   color: var(--active-text);
