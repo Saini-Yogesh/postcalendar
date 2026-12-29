@@ -8,7 +8,7 @@ The `main` branch (`https://www.postcalendar.online`) receives security fixes. T
 
 - **Read-only scope:** Requests only `https://www.googleapis.com/auth/youtube.readonly`.
 - **No client secret or backend:** Static client-side app; all API calls go directly from your browser to Google.
-- **Per-tab session tokens:** Short-lived OAuth access tokens live in memory and per-tab `sessionStorage` (`src/services/authService.js`) so **Refresh** works across reloads until expiry (~1 hour). They are never saved to `localStorage` or cookies, and are revoked and cleared on sign-out or tab close.
+- **In-memory tokens:** OAuth access tokens live in memory only (`src/services/authService.js`), are never saved to `sessionStorage`, `localStorage`, or cookies, and are revoked on sign-out. Any legacy `postcalendar_tokens_v1` entry in `sessionStorage` is removed on load.
 - **Strict CSP & security headers:** Enforced via HTTP headers in `vercel.json` (`default-src 'self'`, no `cdn.jsdelivr.net` or `unsafe-eval`, `frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, HSTS).
 - **Pre-paint theme script:** `public/theme-init.js` loads as a local file under `script-src 'self'` (no inline scripts).
 - **Pinned CI workflow:** `.github/workflows/ci.yml` pins all GitHub Actions to full commit SHAs with read-only permissions (`contents: read`).

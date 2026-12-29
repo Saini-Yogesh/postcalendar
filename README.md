@@ -19,7 +19,7 @@ See upcoming scheduled YouTube videos across multiple channels in one client-sid
 - **Light & dark theme:** Follows system preference by default, applies before first paint, toggles with inline SVG icons, and saves preference in `localStorage`.
 - **Session restore & Refresh:** Restores real events from `sessionStorage` per tab; **Refresh** preserves existing events on error.
 - **Prerendered static pages & instant navigation:** `index.html` is the only source HTML file. [FAQ](https://www.postcalendar.online/faq), [Sign-in help](https://www.postcalendar.online/help) (including `#daily-limit`), and [Privacy Policy](https://www.postcalendar.online/privacy) are React pages sharing `PageLayout` (`Header` and `Footer`), prerendered into `dist/` at build time so their full text is readable without JavaScript. Clean URLs (`/faq`, `/help`, `/privacy`) are served in dev, preview, and Vercel (`cleanUrls: true`, redirecting old `.html` addresses). App and text pages bundle together with History API navigation so switching pages does not reload or reset the calendar (`EventModal` stays lazy-loaded), and `/assets/` is cached as immutable in `vercel.json`.
-- **Security:** Short-lived tokens in per-tab `sessionStorage` only (never `localStorage` or cookies, revoked on sign-out), no client secret, no backend, no analytics, strict CSP & security headers in `vercel.json`.
+- **Security:** Access tokens in memory only (never `sessionStorage`, `localStorage`, or cookies; revoked on sign-out; legacy `postcalendar_tokens_v1` deleted on load), no client secret, no backend, no analytics, strict CSP & security headers in `vercel.json`.
 
 ## Quick start
 

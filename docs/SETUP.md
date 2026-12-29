@@ -88,5 +88,5 @@ For Google popup, permission, testing-mode, and daily API limit errors, see [`/h
 | --- | --- |
 | App says not configured with a Google Client ID | Set `VITE_GOOGLE_CLIENT_ID` in `.env` locally or in Vercel Environment Variables and rebuild. |
 | `origin_mismatch` on sign-in | Confirm `http://localhost:5500` and `https://www.postcalendar.online` (no trailing slash) are listed in Google Cloud Console. |
-| Refresh asks to sign in again | Google OAuth access tokens expire after about an hour or clear when you close the tab. Click **Sign in with Google** / **Add another channel**. |
+| Refresh asks to sign in again | Access tokens stay in memory only and clear on reload. Click **Sign in with Google** / **Add another channel**. |
 | Theme does not persist | Ensure `localStorage` is allowed in your browser. |

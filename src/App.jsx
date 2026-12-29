@@ -94,6 +94,13 @@ export function App() {
           onSignOut={schedule.handleSignOut}
         />
         <main className="app-main">
+          {schedule.sampleMode ? (
+            <p className="home-intro">
+              PostCalendar shows upcoming scheduled YouTube videos from your channels in one
+              calendar. Access is read-only — it cannot upload, edit, or delete videos.{' '}
+              <a href="/privacy">Privacy Policy</a>
+            </p>
+          ) : null}
           {schedule.showEmptyState ? <EmptyState /> : null}
           <CalendarView events={schedule.events} onSignIn={schedule.handleSignIn} active={isHome} />
         </main>

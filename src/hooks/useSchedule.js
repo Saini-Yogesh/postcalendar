@@ -1,8 +1,9 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CHANNEL_COLORS, HELP_URL_DAILY_LIMIT } from '../constants/app.js';
 import { ERROR_MESSAGES } from '../constants/errors.js';
 import { countScheduledEvents, getChannelColor, upsertChannelList } from '../features/channels/channelUtils.js';
 import {
+  cancelPendingAuth,
   forgetChannelToken,
   getChannelToken,
   rememberChannelToken,
@@ -46,6 +47,22 @@ export function useSchedule() {
   const [status, setStatus] = useState(initial.status);
   const [busyAction, setBusyAction] = useState(null);
   const busyRef = useRef(false);
+  const sessionGenRef = useRef(0);
+  const focusTimerRef = useRef(null);
+  const removeFocusListenerRef = useRef(null);
+
+  const clearPopupWatch = useCallback(() => {
+    if (focusTimerRef.current !== null) {
+      window.clearTimeout(focusTimerRef.current);
+      focusTimerRef.current = null;
+    }
+    if (removeFocusListenerRef.current) {
+      removeFocusListenerRef.current();
+      removeFocusListenerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => () => clearPopupWatch(), [clearPopupWatch]);
 
   const sampleChannels = useMemo(
     () => (sampleMode ? createSampleChannels(CHANNEL_COLORS) : []),
@@ -70,14 +87,18 @@ export function useSchedule() {
 
   const handleAccessToken = useCallback(
     async token => {
+      clearPopupWatch();
+      const gen = sessionGenRef.current;
       busyRef.current = true;
       setBusyAction('auth');
       setStatus({ message: 'Loading scheduled videos…', isError: false, link: null });
 
       try {
         const identity = await fetchChannelIdentity(token);
+        if (gen !== sessionGenRef.current) return;
         const color = getChannelColor(channels, identity.channelId);
         const channelData = await fetchScheduledVideos(token, identity, color);
+        if (gen !== sessionGenRef.current) return;
 
         rememberChannelToken(identity.channelId, token);
         setSampleMode(false);
@@ -93,13 +114,16 @@ export function useSchedule() {
           return next;
         });
       } catch (err) {
+        if (gen !== sessionGenRef.current) return;
         showError(err, 'Unexpected error while loading channel.');
       } finally {
-        busyRef.current = false;
-        setBusyAction(null);
+        if (gen === sessionGenRef.current) {
+          busyRef.current = false;
+          setBusyAction(null);
+        }
       }
     },
-    [channels, showError]
+    [channels, clearPopupWatch, showError]
   );
 
   const handleSignIn = useCallback(() => {
@@ -109,8 +133,38 @@ export function useSchedule() {
       return;
     }
 
+    clearPopupWatch();
     busyRef.current = true;
     setBusyAction('auth');
+
+    // If a browser closes the Google popup without firing error_callback,
+    // returning focus to this tab cancels the pending request so the user can retry.
+    const onWindowFocus = () => {
+      if (focusTimerRef.current !== null) {
+        window.clearTimeout(focusTimerRef.current);
+      }
+      focusTimerRef.current = window.setTimeout(() => {
+        focusTimerRef.current = null;
+        if (removeFocusListenerRef.current) {
+          removeFocusListenerRef.current();
+          removeFocusListenerRef.current = null;
+        }
+        cancelPendingAuth();
+        if (busyRef.current) {
+          busyRef.current = false;
+          setBusyAction(null);
+          setStatus({
+            message: 'Sign-in was cancelled. Click Sign in with Google to try again.',
+            isError: true,
+            link: null
+          });
+        }
+      }, 500);
+    };
+    window.addEventListener('focus', onWindowFocus);
+    removeFocusListenerRef.current = () => {
+      window.removeEventListener('focus', onWindowFocus);
+    };
 
     const started = requestAccessToken({
       clientId: CLIENT_ID,
@@ -119,6 +173,7 @@ export function useSchedule() {
         void handleAccessToken(token);
       },
       onError: message => {
+        clearPopupWatch();
         busyRef.current = false;
         setBusyAction(null);
         setStatus({ message, isError: true, link: null });
@@ -126,10 +181,11 @@ export function useSchedule() {
     });
 
     if (!started) {
+      clearPopupWatch();
       busyRef.current = false;
       setBusyAction(null);
     }
-  }, [handleAccessToken]);
+  }, [clearPopupWatch, handleAccessToken]);
 
   const handleRefresh = useCallback(async () => {
     if (busyRef.current || channels.length === 0) return;
@@ -199,6 +255,8 @@ export function useSchedule() {
 
   const handleSignOut = useCallback(() => {
     if (busyRef.current) return;
+    sessionGenRef.current += 1;
+    clearPopupWatch();
     revokeAllTokens();
     clearChannels();
     setChannels([]);
@@ -208,7 +266,7 @@ export function useSchedule() {
       isError: false,
       link: null
     });
-  }, []);
+  }, [clearPopupWatch]);
 
   const hasChannels = channels.length > 0;
   const hasRefreshToken = useMemo(

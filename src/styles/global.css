@@ -160,6 +160,23 @@ body.app-body {
   display: contents;
 }
 
+.home-intro {
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.home-intro a {
+  color: var(--link);
+  white-space: nowrap;
+}
+
 button {
   font: inherit;
   cursor: pointer;
