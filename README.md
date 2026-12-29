@@ -50,6 +50,7 @@ Open `http://localhost:5500`.
 
 - [Live app](https://www.postcalendar.online)
 - [Setup, Vercel & DNS guide](docs/SETUP.md)
+- [Release & rollback checklist](docs/RELEASE.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 - [FAQ](https://www.postcalendar.online/faq)

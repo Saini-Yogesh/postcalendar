@@ -71,6 +71,22 @@ async function prerender() {
     console.log(`Prerendered dist/${meta.name}.html`);
   }
 
+  const notFoundHtml = buildPageHtml(
+    templateHtml,
+    {
+      name: '404',
+      title: 'Page not found — PostCalendar',
+      description: 'The requested page could not be found on PostCalendar.',
+      canonical: 'https://www.postcalendar.online/'
+    },
+    renderPage('404')
+  ).replace(
+    '<meta name="referrer" content="strict-origin-when-cross-origin" />',
+    '<meta name="referrer" content="strict-origin-when-cross-origin" />\n    <meta name="robots" content="noindex" />'
+  );
+  fs.writeFileSync(path.join(DIST_DIR, '404.html'), notFoundHtml, 'utf8');
+  console.log('Prerendered dist/404.html');
+
   fs.rmSync(SSR_DIR, { recursive: true, force: true });
 }
 

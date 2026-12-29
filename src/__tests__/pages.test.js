@@ -30,5 +30,10 @@ describe('prerendered pages', () => {
     expect(faq).toContain('href="/privacy"');
     expect(faq).toContain('href="/help"');
     expect(faq).not.toContain('.html"');
+
+    const notFound = renderPage('404');
+    expect(notFound).toContain('<h1>Page not found</h1>');
+    expect(notFound).toContain('href="/"');
+    expect(notFound).not.toContain('.html"');
   });
 });

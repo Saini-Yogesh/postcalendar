@@ -19,7 +19,7 @@ export function Header({
   return (
     <header className="app-header">
       <div className="brand">
-        <img className="brand-icon" src="/favicon.png" alt="" width="24" height="24" />
+        <img className="brand-icon" src="/favicon-48.png" alt="" width="24" height="24" />
         <h1>{APP_NAME}</h1>
       </div>
       <StatusPill status={status} sampleMode={sampleMode} />

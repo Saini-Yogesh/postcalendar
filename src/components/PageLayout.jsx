@@ -10,7 +10,7 @@ export function PageLayout({ children }) {
     <>
       <header className="app-header">
         <div className="brand">
-          <img className="brand-icon" src="/favicon.png" alt="" width="24" height="24" />
+          <img className="brand-icon" src="/favicon-48.png" alt="" width="24" height="24" />
           <span className="brand-title">{APP_NAME}</span>
         </div>
         <div className="header-actions">
