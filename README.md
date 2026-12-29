@@ -18,7 +18,7 @@ See upcoming scheduled YouTube videos across multiple channels in one client-sid
 - **Automatic sample preview:** Shows future-only sample videos across two placeholder channels when signed out (no API calls, no storage, no Studio redirects). Signing in replaces sample data with your real schedule.
 - **Light & dark theme:** Follows system preference by default, applies before first paint, toggles with inline SVG icons, and saves preference in `localStorage`.
 - **Session restore & Refresh:** Restores real events from `sessionStorage` per tab; **Refresh** preserves existing events on error.
-- **Prerendered static pages & instant navigation:** `index.html` is the only source HTML file. [FAQ](https://www.postcalendar.online/faq), [Sign-in help](https://www.postcalendar.online/help) (including `#daily-limit`), and [Privacy Policy](https://www.postcalendar.online/privacy) are React pages sharing `PageLayout` (`Header` and `Footer`), prerendered into `dist/` at build time so their full text is readable without JavaScript. Clean URLs (`/faq`, `/help`, `/privacy`) are served in dev, preview, and Vercel (`cleanUrls: true`, redirecting old `.html` addresses). App and text pages bundle together with History API navigation so switching pages does not reload or reset the calendar (`EventModal` stays lazy-loaded), and `/assets/` is cached as immutable in `vercel.json`.
+- **Prerendered static pages & instant navigation:** `index.html` is the only source HTML file. [About](https://www.postcalendar.online/about), [FAQ](https://www.postcalendar.online/faq), [Sign-in help](https://www.postcalendar.online/help) (including `#daily-limit`), and [Privacy Policy](https://www.postcalendar.online/privacy) are React pages sharing `PageLayout` (`Header` and `Footer`), prerendered into `dist/` at build time so their full text is readable without JavaScript. Clean URLs (`/about`, `/faq`, `/help`, `/privacy`) are served in dev, preview, and Vercel (`cleanUrls: true`, redirecting old `.html` addresses). App and text pages bundle together with History API navigation so switching pages does not reload or reset the calendar (`EventModal` stays lazy-loaded), and `/assets/` is cached as immutable in `vercel.json`.
 - **Security:** Access tokens in memory only (never `sessionStorage`, `localStorage`, or cookies; revoked on sign-out; legacy `postcalendar_tokens_v1` deleted on load), no client secret, no backend, no analytics, strict CSP & security headers in `vercel.json`.
 
 ## Quick start
@@ -39,7 +39,7 @@ Open `http://localhost:5500`.
 ## Scripts
 
 - `npm run dev` — Start Vite dev server on `http://localhost:5500`
-- `npm run build` — Build production bundle and prerender `privacy.html`, `help.html`, and `faq.html` into `dist/`
+- `npm run build` — Build production bundle and prerender `about.html`, `privacy.html`, `help.html`, `faq.html`, and `404.html` into `dist/`
 - `npm run preview` — Preview `dist/` locally on `http://localhost:5500`
 - `npm run lint` — Run ESLint
 - `npm test` — Run Vitest unit tests
@@ -49,6 +49,7 @@ Open `http://localhost:5500`.
 ## Links
 
 - [Live app](https://www.postcalendar.online)
+- [About](https://www.postcalendar.online/about)
 - [Setup, Vercel & DNS guide](docs/SETUP.md)
 - [Release & rollback checklist](docs/RELEASE.md)
 - [Contributing](CONTRIBUTING.md)

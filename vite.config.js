@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url));
-const CLEAN_ROUTES = new Set(['/privacy', '/help', '/faq']);
+const CLEAN_ROUTES = new Set(['/about', '/privacy', '/help', '/faq']);
 
 function cleanUrlsPlugin() {
   const middleware = (isPreview) => (req, res, next) => {
@@ -13,7 +13,7 @@ function cleanUrlsPlugin() {
     const [pathname, search = ''] = rawUrl.split('?');
     const qs = search ? `?${search}` : '';
 
-    const htmlMatch = pathname.match(/^\/(privacy|help|faq)\.html$/);
+    const htmlMatch = pathname.match(/^\/(about|privacy|help|faq)\.html$/);
     if (htmlMatch) {
       res.statusCode = 308;
       res.setHeader('Location', `/${htmlMatch[1]}${qs}`);

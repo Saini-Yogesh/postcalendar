@@ -6,6 +6,15 @@ describe('prerendered pages', () => {
   it('renders privacy, help (#daily-limit), and FAQ HTML with clean URLs', () => {
     expect(HELP_URL_DAILY_LIMIT).toBe('/help#daily-limit');
 
+    const about = renderPage('about');
+    expect(about).toContain('<h1>About PostCalendar</h1>');
+    expect(about).toContain('Why I built it');
+    expect(about).toContain('Who built it');
+    expect(about).toContain('Yogesh Saini');
+    expect(about).toContain('rel="noopener noreferrer"');
+    expect(about).not.toContain('PORTFOLIO_URL');
+    expect(about).not.toContain('.html"');
+
     const privacy = renderPage('privacy');
     expect(privacy).toContain('<h1>Privacy Policy</h1>');
     expect(privacy).toContain('youtube.readonly');

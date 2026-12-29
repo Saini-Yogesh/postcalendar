@@ -27,6 +27,9 @@ function makeEvent(overrides = {}) {
 describe('navigation utils', () => {
   it('normalizes known clean URLs, trailing slashes, and .html paths', () => {
     expect(normalizePath('/')).toBe('/');
+    expect(normalizePath('/about')).toBe('/about');
+    expect(normalizePath('/about/')).toBe('/about');
+    expect(normalizePath('/about.html')).toBe('/about');
     expect(normalizePath('/privacy')).toBe('/privacy');
     expect(normalizePath('/privacy/')).toBe('/privacy');
     expect(normalizePath('/privacy.html')).toBe('/privacy');
@@ -39,6 +42,8 @@ describe('navigation utils', () => {
   it('returns route metadata matching canonical URLs and body class flag', () => {
     expect(getRouteMeta('/').isHome).toBe(true);
     expect(getRouteMeta('/').canonical).toBe('https://www.postcalendar.online/');
+    expect(getRouteMeta('/about').isHome).toBe(false);
+    expect(getRouteMeta('/about').canonical).toBe('https://www.postcalendar.online/about');
     expect(getRouteMeta('/privacy').isHome).toBe(false);
     expect(getRouteMeta('/privacy').canonical).toBe('https://www.postcalendar.online/privacy');
     expect(getRouteMeta('/help').canonical).toBe('https://www.postcalendar.online/help');

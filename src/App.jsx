@@ -6,6 +6,7 @@ import { CalendarView } from './features/calendar/CalendarView.jsx';
 import { ThemeContext } from './features/theme/ThemeContext.js';
 import { useSchedule } from './hooks/useSchedule.js';
 import { useTheme } from './hooks/useTheme.js';
+import { AboutPage } from './pages/AboutPage.jsx';
 import { FaqPage } from './pages/FaqPage.jsx';
 import { HelpPage } from './pages/HelpPage.jsx';
 import { PrivacyPage } from './pages/PrivacyPage.jsx';
@@ -102,6 +103,7 @@ export function App() {
         </main>
         <Footer />
       </div>
+      {route === '/about' ? <AboutPage /> : null}
       {route === '/privacy' ? <PrivacyPage /> : null}
       {route === '/help' ? <HelpPage /> : null}
       {route === '/faq' ? <FaqPage /> : null}

@@ -6,6 +6,13 @@ export const ROUTE_META = {
     canonical: 'https://www.postcalendar.online/',
     isHome: true
   },
+  '/about': {
+    title: 'About PostCalendar',
+    description:
+      'Learn why PostCalendar was built, what it does, who built it, and how to send feedback.',
+    canonical: 'https://www.postcalendar.online/about',
+    isHome: false
+  },
   '/privacy': {
     title: 'Privacy Policy — PostCalendar',
     description:
@@ -29,6 +36,7 @@ export const ROUTE_META = {
 };
 
 export const PRERENDER_ROUTES = [
+  { name: 'about', ...ROUTE_META['/about'] },
   { name: 'privacy', ...ROUTE_META['/privacy'] },
   { name: 'help', ...ROUTE_META['/help'] },
   { name: 'faq', ...ROUTE_META['/faq'] }
