@@ -63,7 +63,6 @@ function buildPageHtml(templateHtml, meta, renderedBody) {
       `<meta name="twitter:description" content="${meta.description}" />`
     )
     .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
-    .replace(/\s*<script src="https:\/\/accounts\.google\.com\/gsi\/client"[^>]*><\/script>/, '')
     .replace(/\s*<noscript>[\s\S]*?<\/noscript>/, '')
     .replace('<body class="app-body">', '<body>')
     .replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${renderedBody}</div>`);

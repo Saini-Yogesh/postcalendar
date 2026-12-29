@@ -5,4 +5,4 @@
 3. Never use `dangerouslySetInnerHTML`, `innerHTML`, `eval`, or inline scripts. Keep the strict CSP in `vercel.json` intact.
 4. Keep `old-main` (`v1-vanilla`) untouched as an archive, and never force-push or push without explicit approval.
 5. Never mark an unexecuted check as PASS.
-6. On `main`, keep `index.html` as the only source HTML file; `privacy.html`, `help.html`, and `faq.html` are React components prerendered at build time via `scripts/prerender.mjs` and served at clean URLs (`/privacy`, `/help`, `/faq`). Keep the home no-JS intro inside `<noscript>` and keep `App`, static pages, and `EventModal` lazy-loaded.
+6. On `main`, keep `index.html` as the only source HTML file; `privacy.html`, `help.html`, and `faq.html` are React components prerendered at build time via `scripts/prerender.mjs` and served at clean URLs (`/privacy`, `/help`, `/faq`). Keep the home no-JS intro inside `<noscript>`, keep `App` and text pages bundled together with History API navigation (no router library), keep the calendar mounted while viewing text pages, and keep `EventModal` lazy-loaded.

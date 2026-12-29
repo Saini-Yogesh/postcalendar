@@ -1,10 +1,10 @@
 import { APP_NAME } from '../constants/app.js';
+import { useSharedTheme } from '../features/theme/ThemeContext.js';
 import { ThemeToggle } from '../features/theme/ThemeToggle.jsx';
-import { useTheme } from '../hooks/useTheme.js';
 import { Footer } from './Footer.jsx';
 
 export function PageLayout({ children }) {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme } = useSharedTheme();
 
   return (
     <>

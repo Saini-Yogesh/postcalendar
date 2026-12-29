@@ -72,7 +72,7 @@ function applyToolbarIcons(container) {
   }
 }
 
-export function CalendarView({ events, onSignIn }) {
+export function CalendarView({ events, onSignIn, active = true }) {
   const containerRef = useRef(null);
   const calendarRef = useRef(null);
   const [tooltip, setTooltip] = useState({ target: null, text: '' });
@@ -110,6 +110,19 @@ export function CalendarView({ events, onSignIn }) {
   useEffect(() => {
     applyToolbarIcons(containerRef.current);
   }, [isMobile]);
+
+  useEffect(() => {
+    if (!active) {
+      hideTooltip();
+      return;
+    }
+    const api = calendarRef.current?.getApi();
+    if (!api) return;
+    requestAnimationFrame(() => {
+      api.updateSize();
+      scrollToRelevantTime();
+    });
+  }, [active, hideTooltip, scrollToRelevantTime]);
 
   useEffect(() => {
     scrollToRelevantTime();
