@@ -119,6 +119,7 @@ test('sample mode, sign-in, two channels, refresh, quota error, and sign out', a
   });
 
   await page.goto('/');
+  await page.waitForFunction(() => Boolean(window.google?.accounts?.oauth2?.initTokenClient));
   await expect(page.getByText('Sample data — sign in to see yours.')).toBeVisible();
   await expect(page.getByText(/read-only/i)).toBeVisible();
 
@@ -158,8 +159,9 @@ test('error handling and in-app clean-URL navigation', async ({ page }) => {
   });
 
   await page.goto('/');
+  await page.waitForFunction(() => Boolean(window.google?.accounts?.oauth2?.initTokenClient));
   await page.getByRole('button', { name: 'Sign in with Google' }).click();
-  await expect(page.getByText(/closed the sign-in window/i)).toBeVisible();
+  await expect(page.getByText('Sign-in popup was closed before finishing.')).toBeVisible();
 
   await page.getByRole('button', { name: 'Sign in with Google' }).click();
   await expect(page.getByText(/no YouTube channel/i)).toBeVisible();
