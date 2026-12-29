@@ -4,10 +4,17 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 
 export default [
-  { ignores: ['dist/**', 'node_modules/**', 'public/theme-init.js'] },
+  { ignores: ['dist/**', 'node_modules/**', 'public/theme-init.js', 'test-results/**'] },
   js.configs.recommended,
   {
-    files: ['src/**/*.{js,jsx}', 'scripts/**/*.mjs', 'vite.config.js', 'eslint.config.js'],
+    files: [
+      'src/**/*.{js,jsx}',
+      'scripts/**/*.mjs',
+      'tests/**/*.js',
+      'playwright.config.js',
+      'vite.config.js',
+      'eslint.config.js'
+    ],
     languageOptions: {
       ecmaVersion: 2024,
       sourceType: 'module',

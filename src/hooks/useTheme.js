@@ -25,7 +25,7 @@ export function useTheme() {
   useEffect(() => {
     const media = window.matchMedia?.('(prefers-color-scheme: dark)');
     if (!media || typeof media.addEventListener !== 'function') return undefined;
-    const onChange = event => {
+    const onChange = (event) => {
       if (!readSavedTheme()) {
         setTheme(event.matches ? 'dark' : 'light');
       }
@@ -35,7 +35,7 @@ export function useTheme() {
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setTheme(prev => {
+    setTheme((prev) => {
       const next = prev === 'dark' ? 'light' : 'dark';
       try {
         window.localStorage.setItem(THEME_STORAGE_KEY, next);

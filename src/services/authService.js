@@ -64,13 +64,13 @@ export function requestAccessToken({ clientId, prompt = 'select_account', onToke
     tokenClient = window.google.accounts.oauth2.initTokenClient({
       client_id: clientId,
       scope: YOUTUBE_READONLY_SCOPE,
-      error_callback: err => {
+      error_callback: (err) => {
         if (activeAuthId === null) return;
         const handler = latestOnError;
         cancelPendingAuth();
         handler?.(formatGisError(err));
       },
-      callback: response => {
+      callback: (response) => {
         if (activeAuthId === null) return;
         const onTok = latestOnToken;
         const onErr = latestOnError;

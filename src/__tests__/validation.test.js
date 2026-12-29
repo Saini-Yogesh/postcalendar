@@ -40,7 +40,9 @@ describe('validation utils', () => {
 
     expect(sanitizeEvent(valid, now, '#1b9e77')).toEqual(valid);
     expect(sanitizeEvent({ ...valid, start: '2026-12-28T10:00:00Z' }, now, '#1b9e77')).toBeNull();
-    expect(sanitizeEvent({ ...valid, url: 'https://phish.example/video/1/edit' }, now, '#1b9e77')).toBeNull();
+    expect(
+      sanitizeEvent({ ...valid, url: 'https://phish.example/video/1/edit' }, now, '#1b9e77')
+    ).toBeNull();
     expect(
       sanitizeEvent(
         { ...valid, extendedProps: { ...valid.extendedProps, isSample: true } },
@@ -50,7 +52,11 @@ describe('validation utils', () => {
     ).toBeNull();
 
     const cleanedThumb = sanitizeEvent(
-      { ...valid, color: 'red', extendedProps: { ...valid.extendedProps, thumbnail: 'http://evil.example/x.png' } },
+      {
+        ...valid,
+        color: 'red',
+        extendedProps: { ...valid.extendedProps, thumbnail: 'http://evil.example/x.png' }
+      },
       now,
       '#1b9e77'
     );

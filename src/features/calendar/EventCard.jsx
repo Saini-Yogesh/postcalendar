@@ -14,13 +14,7 @@ function Thumbnail({ url, alt, isSample }) {
   return (
     <div className={styles.thumb}>
       {allowed && !failed ? (
-        <img
-          src={url}
-          alt={alt}
-          loading="lazy"
-          decoding="async"
-          onError={() => setFailed(true)}
-        />
+        <img src={url} alt={alt} loading="lazy" decoding="async" onError={() => setFailed(true)} />
       ) : null}
     </div>
   );
@@ -29,12 +23,14 @@ function Thumbnail({ url, alt, isSample }) {
 export function EventCard({ eventInfo }) {
   const props = eventInfo.event.extendedProps || {};
   const isSample = props.isSample === true;
-  const videoTitle = typeof props.videoTitle === 'string' ? props.videoTitle : eventInfo.event.title;
+  const videoTitle =
+    typeof props.videoTitle === 'string' ? props.videoTitle : eventInfo.event.title;
   const channelTitle = typeof props.channelTitle === 'string' ? props.channelTitle : '';
   const thumbnail = typeof props.thumbnail === 'string' ? props.thumbnail : '';
   const viewType = eventInfo.view.type;
   const isList = viewType === 'listMonth';
-  const studioUrl = isList && !isSample && isAllowedStudioUrl(eventInfo.event.url) ? eventInfo.event.url : '';
+  const studioUrl =
+    isList && !isSample && isAllowedStudioUrl(eventInfo.event.url) ? eventInfo.event.url : '';
 
   const viewClass = isList ? styles.list : viewType === 'dayGridMonth' ? styles.month : styles.week;
   const cue = isList ? formatRelativeCue(eventInfo.event.start) : '';

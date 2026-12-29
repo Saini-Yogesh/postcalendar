@@ -27,7 +27,9 @@ export function HelpPage() {
                 <td data-label="What to do">Ask the owner to add you as a test user</td>
               </tr>
               <tr>
-                <td data-label="What you see">&ldquo;Google hasn&rsquo;t verified this app&rdquo;</td>
+                <td data-label="What you see">
+                  &ldquo;Google hasn&rsquo;t verified this app&rdquo;
+                </td>
                 <td data-label="Whose side">App owner</td>
                 <td data-label="What to do">
                   Verification is not complete. Continue only if you trust the app

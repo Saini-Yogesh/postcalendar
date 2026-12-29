@@ -4,11 +4,11 @@ import { getRouteMeta, normalizePath, shouldInterceptLinkClick } from '../utils/
 function makeAnchor(href, attrs = {}) {
   return {
     href: new URL(href, 'https://www.postcalendar.online').href,
-    getAttribute: name => {
+    getAttribute: (name) => {
       if (name === 'href') return href;
       return attrs[name] ?? null;
     },
-    hasAttribute: name => name in attrs
+    hasAttribute: (name) => name in attrs
   };
 }
 
@@ -66,15 +66,11 @@ describe('navigation utils', () => {
     expect(
       shouldInterceptLinkClick(makeEvent({ altKey: true }), makeAnchor('/privacy'), origin)
     ).toBe(false);
+    expect(shouldInterceptLinkClick(makeEvent({ button: 1 }), makeAnchor('/privacy'), origin)).toBe(
+      false
+    );
     expect(
-      shouldInterceptLinkClick(makeEvent({ button: 1 }), makeAnchor('/privacy'), origin)
-    ).toBe(false);
-    expect(
-      shouldInterceptLinkClick(
-        makeEvent(),
-        makeAnchor('/privacy', { target: '_blank' }),
-        origin
-      )
+      shouldInterceptLinkClick(makeEvent(), makeAnchor('/privacy', { target: '_blank' }), origin)
     ).toBe(false);
     expect(
       shouldInterceptLinkClick(makeEvent(), makeAnchor('/privacy', { download: '' }), origin)

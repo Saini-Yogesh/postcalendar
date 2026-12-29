@@ -2,34 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build as viteBuild } from 'vite';
+import { PRERENDER_ROUTES } from '../src/constants/routes.js';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const SSR_DIR = path.join(ROOT_DIR, '.prerender-tmp');
-
-const PAGE_META = [
-  {
-    name: 'privacy',
-    title: 'Privacy Policy — PostCalendar',
-    description:
-      'Learn what data PostCalendar reads, what is stored in your browser, and how to revoke access.',
-    canonical: 'https://www.postcalendar.online/privacy'
-  },
-  {
-    name: 'help',
-    title: 'Sign-in Help — PostCalendar',
-    description:
-      'Simple guide to common Google sign-in and YouTube API errors in PostCalendar.',
-    canonical: 'https://www.postcalendar.online/help'
-  },
-  {
-    name: 'faq',
-    title: 'Frequently asked questions — PostCalendar',
-    description:
-      'Direct answers about PostCalendar: how it works, privacy, multiple channels, mobile support, and sign-in help.',
-    canonical: 'https://www.postcalendar.online/faq'
-  }
-];
 
 function buildPageHtml(templateHtml, meta, renderedBody) {
   return templateHtml
@@ -88,7 +65,7 @@ async function prerender() {
   const { renderPage } = await import(pathToFileURL(entryPath).href);
   const templateHtml = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8');
 
-  for (const meta of PAGE_META) {
+  for (const meta of PRERENDER_ROUTES) {
     const html = buildPageHtml(templateHtml, meta, renderPage(meta.name));
     fs.writeFileSync(path.join(DIST_DIR, `${meta.name}.html`), html, 'utf8');
     console.log(`Prerendered dist/${meta.name}.html`);

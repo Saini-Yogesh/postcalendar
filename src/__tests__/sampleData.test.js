@@ -7,7 +7,7 @@ describe('sampleData service', () => {
     const channels = createSampleChannels(['#6d6fe8', '#1b9e77'], 30, now);
     expect(channels).toHaveLength(2);
 
-    const events = channels.flatMap(ch => ch.events);
+    const events = channels.flatMap((ch) => ch.events);
     expect(events.length).toBeGreaterThanOrEqual(116);
 
     const blocks = new Set();

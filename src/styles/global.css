@@ -137,7 +137,13 @@ img {
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
   margin: 0;
   background: var(--bg);
   color: var(--text);
@@ -210,7 +216,10 @@ a:hover {
   text-decoration: none;
   box-shadow: none;
   text-transform: none;
-  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease;
 }
 
 .btn-icon {
@@ -681,7 +690,9 @@ a:focus-visible,
   color: var(--text) !important;
   box-shadow: 0 1px 2px var(--shadow-sm);
   overflow: hidden;
-  transition: background-color 0.12s ease, box-shadow 0.12s ease;
+  transition:
+    background-color 0.12s ease,
+    box-shadow 0.12s ease;
 }
 
 .fc .fc-timegrid-event:hover,
@@ -715,8 +726,16 @@ a:focus-visible,
   vertical-align: middle;
   color: var(--text);
   background-color: var(--surface) !important;
-  background-color: color-mix(in srgb, var(--ch-color, var(--channel-default)) 14%, var(--bg)) !important;
-  border-color: color-mix(in srgb, var(--ch-color, var(--channel-default)) 26%, var(--border-subtle));
+  background-color: color-mix(
+    in srgb,
+    var(--ch-color, var(--channel-default)) 14%,
+    var(--bg)
+  ) !important;
+  border-color: color-mix(
+    in srgb,
+    var(--ch-color, var(--channel-default)) 26%,
+    var(--border-subtle)
+  );
   transition: background-color 0.12s ease;
 }
 
@@ -750,7 +769,11 @@ a:focus-visible,
 .fc .fc-list-event:focus-visible td,
 .fc .fc-list-event:focus-within td {
   background-color: var(--surface-hover) !important;
-  background-color: color-mix(in srgb, var(--ch-color, var(--channel-default)) 24%, var(--bg)) !important;
+  background-color: color-mix(
+    in srgb,
+    var(--ch-color, var(--channel-default)) 24%,
+    var(--bg)
+  ) !important;
 }
 
 .fc-daygrid-dot-event {

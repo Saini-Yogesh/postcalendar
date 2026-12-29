@@ -6,6 +6,8 @@ js/config.js
 
 # Build output
 dist/
+test-results/
+playwright-report/
 
 # Dependencies and OS/editor files
 node_modules/

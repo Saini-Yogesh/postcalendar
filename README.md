@@ -43,6 +43,7 @@ Open `http://localhost:5500`.
 - `npm run preview` — Preview `dist/` locally on `http://localhost:5500`
 - `npm run lint` — Run ESLint
 - `npm test` — Run Vitest unit tests
+- `npm run test:e2e` — Run Playwright browser tests (mocked Google/YouTube APIs)
 - `npm run format:check` — Check Prettier formatting
 
 ## Links

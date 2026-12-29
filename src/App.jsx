@@ -9,11 +9,7 @@ import { useTheme } from './hooks/useTheme.js';
 import { FaqPage } from './pages/FaqPage.jsx';
 import { HelpPage } from './pages/HelpPage.jsx';
 import { PrivacyPage } from './pages/PrivacyPage.jsx';
-import {
-  applyDocumentMeta,
-  normalizePath,
-  shouldInterceptLinkClick
-} from './utils/navigation.js';
+import { applyDocumentMeta, normalizePath, shouldInterceptLinkClick } from './utils/navigation.js';
 
 function scrollForLocation(hash) {
   if (hash) {
@@ -60,7 +56,7 @@ export function App() {
       requestAnimationFrame(() => scrollForLocation(window.location.hash));
     };
 
-    const onClick = event => {
+    const onClick = (event) => {
       const anchor = event.target instanceof Element ? event.target.closest('a') : null;
       if (!shouldInterceptLinkClick(event, anchor, window.location.origin)) return;
       event.preventDefault();

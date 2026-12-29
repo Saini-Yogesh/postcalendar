@@ -11,7 +11,7 @@ import { EventCard } from './EventCard.jsx';
 import { Tooltip } from './Tooltip.jsx';
 
 const EventModal = lazy(() =>
-  import('./EventModal.jsx').then(module => ({ default: module.EventModal }))
+  import('./EventModal.jsx').then((module) => ({ default: module.EventModal }))
 );
 
 const PLUGINS = [dayGridPlugin, timeGridPlugin, listPlugin];
@@ -45,7 +45,9 @@ function toolbarForViewport(mobile) {
   return {
     left: 'prev,next today',
     center: 'title',
-    right: mobile ? 'dayGridMonth,timeGridThreeDay,listMonth' : 'dayGridMonth,timeGridWeek,listMonth'
+    right: mobile
+      ? 'dayGridMonth,timeGridThreeDay,listMonth'
+      : 'dayGridMonth,timeGridWeek,listMonth'
   };
 }
 
@@ -89,13 +91,15 @@ export function CalendarView({ events, onSignIn, active = true }) {
     if (!api) return;
     const viewType = api.view.type;
     if (viewType !== 'timeGridWeek' && viewType !== 'timeGridThreeDay') return;
-    api.scrollToTime(getTargetScrollTime(api.view.activeStart, api.view.activeEnd, api.getEvents()));
+    api.scrollToTime(
+      getTargetScrollTime(api.view.activeStart, api.view.activeEnd, api.getEvents())
+    );
   }, []);
 
   useEffect(() => {
     const media = window.matchMedia?.(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`);
     if (!media || typeof media.addEventListener !== 'function') return undefined;
-    const onChange = e => {
+    const onChange = (e) => {
       setIsMobile(e.matches);
       const api = calendarRef.current?.getApi();
       if (api) {
@@ -130,7 +134,7 @@ export function CalendarView({ events, onSignIn, active = true }) {
 
   useEffect(() => {
     window.addEventListener('scroll', hideTooltip, { passive: true, capture: true });
-    const onKeyDown = e => {
+    const onKeyDown = (e) => {
       if (e.key === 'Escape') hideTooltip();
     };
     window.addEventListener('keydown', onKeyDown);
@@ -141,7 +145,7 @@ export function CalendarView({ events, onSignIn, active = true }) {
   }, [hideTooltip]);
 
   const handleEventDidMount = useCallback(
-    info => {
+    (info) => {
       const color = info.event.backgroundColor || info.event.borderColor;
       if (color) info.el.style.setProperty('--ch-color', color);
       info.el.style.backgroundColor = '';
@@ -153,7 +157,9 @@ export function CalendarView({ events, onSignIn, active = true }) {
       const tooltipText = channelTitle ? `${videoTitle} — ${channelTitle}` : videoTitle;
 
       info.el.setAttribute('aria-label', tooltipText);
-      info.el.addEventListener('mouseenter', () => setTooltip({ target: info.el, text: tooltipText }));
+      info.el.addEventListener('mouseenter', () =>
+        setTooltip({ target: info.el, text: tooltipText })
+      );
       info.el.addEventListener('mouseleave', hideTooltip);
       info.el.addEventListener('focus', () => setTooltip({ target: info.el, text: tooltipText }));
       info.el.addEventListener('blur', hideTooltip);
@@ -165,7 +171,7 @@ export function CalendarView({ events, onSignIn, active = true }) {
             setSelectedEvent(info.event);
           });
         } else if (isAllowedStudioUrl(info.event.url)) {
-          info.el.addEventListener('click', e => {
+          info.el.addEventListener('click', (e) => {
             if (e.target.closest('a')) return;
             hideTooltip();
             window.open(info.event.url, '_blank', 'noopener,noreferrer');
@@ -177,7 +183,7 @@ export function CalendarView({ events, onSignIn, active = true }) {
   );
 
   const handleEventClick = useCallback(
-    info => {
+    (info) => {
       info.jsEvent.preventDefault();
       hideTooltip();
       if (info.event.extendedProps?.isSample === true) {
@@ -216,7 +222,7 @@ export function CalendarView({ events, onSignIn, active = true }) {
         nowIndicator
         height="100%"
         events={events}
-        eventContent={eventInfo => <EventCard eventInfo={eventInfo} />}
+        eventContent={(eventInfo) => <EventCard eventInfo={eventInfo} />}
         eventDidMount={handleEventDidMount}
         datesSet={() => {
           applyToolbarIcons(containerRef.current);

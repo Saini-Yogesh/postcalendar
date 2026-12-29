@@ -10,10 +10,11 @@ export function EventModal({ event, onClose, onSignIn }) {
 
   useEffect(() => {
     if (!event) return undefined;
-    openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    openerRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     closeBtnRef.current?.focus();
 
-    const onKeyDown = e => {
+    const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
@@ -40,7 +41,7 @@ export function EventModal({ event, onClose, onSignIn }) {
   return (
     <div
       className={styles.backdrop}
-      onClick={e => {
+      onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >

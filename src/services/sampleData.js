@@ -38,13 +38,48 @@ const SAMPLE_CHANNELS = [
 
 // One varied slot per 6-hour block (00-06, 06-12, 12-18, 18-24).
 const DAILY_SLOTS = [
-  [[2, 30], [8, 0], [14, 30], [20, 0]],
-  [[1, 0], [9, 30], [15, 0], [21, 30]],
-  [[4, 0], [7, 30], [13, 30], [19, 0]],
-  [[3, 30], [10, 30], [16, 0], [22, 30]],
-  [[5, 0], [8, 30], [12, 30], [18, 30]],
-  [[0, 30], [11, 0], [17, 0], [23, 0]],
-  [[2, 0], [7, 0], [15, 30], [19, 30]]
+  [
+    [2, 30],
+    [8, 0],
+    [14, 30],
+    [20, 0]
+  ],
+  [
+    [1, 0],
+    [9, 30],
+    [15, 0],
+    [21, 30]
+  ],
+  [
+    [4, 0],
+    [7, 30],
+    [13, 30],
+    [19, 0]
+  ],
+  [
+    [3, 30],
+    [10, 30],
+    [16, 0],
+    [22, 30]
+  ],
+  [
+    [5, 0],
+    [8, 30],
+    [12, 30],
+    [18, 30]
+  ],
+  [
+    [0, 30],
+    [11, 0],
+    [17, 0],
+    [23, 0]
+  ],
+  [
+    [2, 0],
+    [7, 0],
+    [15, 30],
+    [19, 30]
+  ]
 ];
 
 function createPlaceholderThumb(color) {
@@ -61,7 +96,9 @@ function createPlaceholderThumb(color) {
 
 export function createSampleChannels(colors, days = SAMPLE_DAYS, now = new Date()) {
   const palette = Array.isArray(colors) && colors.length >= 2 ? colors : ['#6d6fe8', '#1b9e77'];
-  const thumbs = SAMPLE_CHANNELS.map((_, idx) => createPlaceholderThumb(palette[idx % palette.length]));
+  const thumbs = SAMPLE_CHANNELS.map((_, idx) =>
+    createPlaceholderThumb(palette[idx % palette.length])
+  );
 
   const channels = SAMPLE_CHANNELS.map((ch, idx) => ({
     channelId: ch.channelId,

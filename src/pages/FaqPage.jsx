@@ -4,7 +4,9 @@ export function FaqPage() {
   return (
     <PageLayout>
       <h1>Frequently asked questions</h1>
-      <p className="policy-updated">Quick answers about setup, privacy, calendar views, and sign-in.</p>
+      <p className="policy-updated">
+        Quick answers about setup, privacy, calendar views, and sign-in.
+      </p>
 
       <section className="policy-section">
         <h2>Getting started</h2>
@@ -113,8 +115,8 @@ export function FaqPage() {
         <details className="faq-item">
           <summary>What if I have a sign-in problem?</summary>
           <p>
-            Check the <a href="/help">Sign-in help</a> page for plain-English explanations of
-            popup, permission, testing-mode, and quota messages.
+            Check the <a href="/help">Sign-in help</a> page for plain-English explanations of popup,
+            permission, testing-mode, and quota messages.
           </p>
         </details>
 

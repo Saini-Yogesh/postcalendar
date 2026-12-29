@@ -13,7 +13,10 @@ export function Tooltip({ target, text }) {
 
     const left = Math.max(
       margin,
-      Math.min(rect.left + rect.width / 2 - tipRect.width / 2, window.innerWidth - tipRect.width - margin)
+      Math.min(
+        rect.left + rect.width / 2 - tipRect.width / 2,
+        window.innerWidth - tipRect.width - margin
+      )
     );
     const above = rect.top - tipRect.height - margin;
     const top = above < margin ? rect.bottom + margin : above;

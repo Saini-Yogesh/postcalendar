@@ -3,11 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 function createMemoryStorage() {
   const store = new Map();
   return {
-    getItem: key => (store.has(key) ? store.get(key) : null),
+    getItem: (key) => (store.has(key) ? store.get(key) : null),
     setItem: (key, value) => {
       store.set(key, String(value));
     },
-    removeItem: key => {
+    removeItem: (key) => {
       store.delete(key);
     },
     clear: () => store.clear(),
@@ -35,7 +35,7 @@ describe('authService security', () => {
       google: {
         accounts: {
           oauth2: {
-            initTokenClient: config => {
+            initTokenClient: (config) => {
               gisConfig = config;
               return { requestAccessToken: vi.fn() };
             },

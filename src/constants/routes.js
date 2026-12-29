@@ -1,0 +1,35 @@
+export const ROUTE_META = {
+  '/': {
+    title: 'PostCalendar: See Scheduled Videos in One View',
+    description:
+      'View upcoming scheduled YouTube videos across multiple channels in one calendar. Month, week, and list views. Read-only access in your browser.',
+    canonical: 'https://www.postcalendar.online/',
+    isHome: true
+  },
+  '/privacy': {
+    title: 'Privacy Policy — PostCalendar',
+    description:
+      'Learn what data PostCalendar reads, what is stored in your browser, and how to revoke access.',
+    canonical: 'https://www.postcalendar.online/privacy',
+    isHome: false
+  },
+  '/help': {
+    title: 'Sign-in Help — PostCalendar',
+    description: 'Simple guide to common Google sign-in and YouTube API errors in PostCalendar.',
+    canonical: 'https://www.postcalendar.online/help',
+    isHome: false
+  },
+  '/faq': {
+    title: 'Frequently asked questions — PostCalendar',
+    description:
+      'Direct answers about PostCalendar: how it works, privacy, multiple channels, mobile support, and sign-in help.',
+    canonical: 'https://www.postcalendar.online/faq',
+    isHome: false
+  }
+};
+
+export const PRERENDER_ROUTES = [
+  { name: 'privacy', ...ROUTE_META['/privacy'] },
+  { name: 'help', ...ROUTE_META['/help'] },
+  { name: 'faq', ...ROUTE_META['/faq'] }
+];

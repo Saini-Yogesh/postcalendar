@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "format": "prettier --write \"src/**/*.{js,jsx,css}\" \"*.html\" \"vite.config.js\" \"eslint.config.js\"",
     "format:check": "prettier --check \"src/**/*.{js,jsx,css}\"",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:e2e": "playwright test"
   },
   "engines": {
     "node": ">=20"
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
+    "@playwright/test": "1.66.1",
     "@vitejs/plugin-react": "4.3.4",
     "eslint": "9.39.5",
     "eslint-plugin-react-hooks": "5.1.0",
@@ -35,6 +37,6 @@
     "globals": "16.0.0",
     "prettier": "3.5.3",
     "vite": "6.4.6",
-    "vitest": "3.2.7"
+    "vitest": "5.1.2"
   }
 }
