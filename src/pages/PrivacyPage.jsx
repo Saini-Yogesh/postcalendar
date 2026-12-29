@@ -74,6 +74,46 @@ export function PrivacyPage() {
       </section>
 
       <section className="policy-section">
+        <h2>How your data is used and shared</h2>
+        <p>
+          PostCalendar uses your YouTube data only to show your scheduled videos to you. We do not
+          sell, share or transfer it, use it for advertising, or use it to train AI or machine
+          learning models. No person at PostCalendar can see it, because it stays in your browser.
+        </p>
+        <p>
+          PostCalendar&apos;s use and transfer of information received from Google APIs adheres to
+          the{' '}
+          <a
+            href="https://developers.google.com/terms/api-services-user-data-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google API Services User Data Policy
+          </a>
+          , including the Limited Use requirements.
+        </p>
+      </section>
+
+      <section className="policy-section">
+        <h2>Hosting logs</h2>
+        <p>
+          Our hosting provider may keep standard request logs, such as IP address and browser type.
+          These do not include your YouTube data.
+        </p>
+      </section>
+
+      <section className="policy-section">
+        <h2>Contact</h2>
+        <p>
+          Questions or requests:{' '}
+          <a href="mailto:workwithyogeshsaini@gmail.com">workwithyogeshsaini@gmail.com</a>
+        </p>
+        <p>
+          PostCalendar is independent and is not affiliated with or endorsed by YouTube or Google.
+        </p>
+      </section>
+
+      <section className="policy-section">
         <h2>Third-party policies</h2>
         <p>
           By using PostCalendar, you also agree to the{' '}
