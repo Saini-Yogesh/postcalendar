@@ -53,7 +53,7 @@ npm run preview
 2. In **Project Settings → Git**, confirm **Production Branch** is `main`.
 3. Confirm build settings (also defined in `vercel.json`):
    - **Framework Preset:** Vite
-   - **Build Command:** `npm run build` (runs `vite build` and `node scripts/prerender.mjs` to prerender `privacy.html`, `help.html`, and `faq.html` from the single `index.html` source)
+   - **Build Command:** `npm run build` (runs `vite build` and `node scripts/prerender.mjs` to prerender `privacy.html`, `help.html`, and `faq.html` from the single `index.html` source; Google sign-in script stays included and `/assets/` is cached as immutable in `vercel.json`)
    - **Output Directory:** `dist`
 4. Add environment variable under **Settings → Environment Variables**:
    - **Name:** `VITE_GOOGLE_CLIENT_ID`
@@ -88,5 +88,5 @@ For Google popup, permission, testing-mode, and daily API limit errors, see [`/h
 | --- | --- |
 | App says not configured with a Google Client ID | Set `VITE_GOOGLE_CLIENT_ID` in `.env` locally or in Vercel Environment Variables and rebuild. |
 | `origin_mismatch` on sign-in | Confirm `http://localhost:5500` and `https://www.postcalendar.online` (no trailing slash) are listed in Google Cloud Console. |
-| Refresh asks to sign in again | Access tokens stay in memory only and clear on reload. Click **Sign in with Google** / **Add another channel**. |
+| Refresh asks to sign in again | Google OAuth access tokens expire after about an hour or clear when you close the tab. Click **Sign in with Google** / **Add another channel**. |
 | Theme does not persist | Ensure `localStorage` is allowed in your browser. |

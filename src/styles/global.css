@@ -156,6 +156,10 @@ body.app-body {
   display: contents;
 }
 
+.home-view {
+  display: contents;
+}
+
 button {
   font: inherit;
   cursor: pointer;
@@ -268,19 +272,21 @@ a:focus-visible,
 }
 
 .btn.is-loading {
-  opacity: 0.85;
+  opacity: 0.92;
   cursor: wait;
+  color: var(--text);
+  border-color: var(--border-strong);
 }
 
-.btn.is-loading::after {
-  content: '';
+.btn-spinner {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--link);
   flex-shrink: 0;
-  animation: pc-spin 0.7s linear infinite;
+  display: inline-block;
+  animation: pc-spin 0.65s linear infinite;
 }
 
 @keyframes pc-spin {
@@ -290,7 +296,7 @@ a:focus-visible,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn.is-loading::after {
+  .btn-spinner {
     animation-duration: 2.5s;
   }
 }

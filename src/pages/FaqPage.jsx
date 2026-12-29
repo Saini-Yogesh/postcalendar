@@ -56,8 +56,9 @@ export function FaqPage() {
           <summary>What data is read and stored?</summary>
           <p>
             The app reads only your channel info and future scheduled videos using the{' '}
-            <code>youtube.readonly</code> scope. Access tokens stay in memory only, calendar entries
-            stay in this tab&rsquo;s <code>sessionStorage</code>, and your theme choice is saved in{' '}
+            <code>youtube.readonly</code> scope. Short-lived access tokens and calendar entries stay
+            in this tab&rsquo;s <code>sessionStorage</code> (cleared on tab close or{' '}
+            <strong>Sign out</strong>), and your theme choice is saved in{' '}
             <code>localStorage</code>. See the <a href="/privacy">Privacy Policy</a> for full
             details.
           </p>
@@ -121,8 +122,8 @@ export function FaqPage() {
         <details className="faq-item">
           <summary>Why does Refresh ask me to sign in again?</summary>
           <p>
-            Access tokens are never saved across page reloads for security. After a reload, your
-            events are restored from <code>sessionStorage</code>, so click{' '}
+            Google OAuth access tokens expire automatically after about an hour, and closing the tab
+            clears <code>sessionStorage</code>. When a token expires, click{' '}
             <strong>Sign in with Google</strong> or <strong>Add another channel</strong> to fetch
             fresh data.
           </p>

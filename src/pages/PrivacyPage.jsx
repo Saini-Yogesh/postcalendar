@@ -32,8 +32,10 @@ export function PrivacyPage() {
             Google. Nothing is sent to or stored by PostCalendar.
           </li>
           <li>
-            <strong>OAuth access tokens:</strong> Kept in memory only for the lifetime of the page
-            and never written to <code>sessionStorage</code>, <code>localStorage</code>, or cookies.
+            <strong>OAuth access tokens:</strong> Kept in memory and this tab&apos;s{' '}
+            <code>sessionStorage</code> so <strong>Refresh</strong> works after a page reload until
+            Google expires the token. They are never written to <code>localStorage</code> or
+            cookies, and are cleared when you close the tab or click <strong>Sign out</strong>.
           </li>
           <li>
             <strong>Calendar data:</strong> Fetched scheduled video details (channel ID, channel

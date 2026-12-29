@@ -2,6 +2,7 @@ export const APP_NAME = 'PostCalendar';
 
 export const YOUTUBE_READONLY_SCOPE = 'https://www.googleapis.com/auth/youtube.readonly';
 export const SESSION_STORAGE_KEY = 'postcalendar_session_v1';
+export const TOKEN_STORAGE_KEY = 'postcalendar_tokens_v1';
 export const THEME_STORAGE_KEY = 'postcalendar_theme';
 
 export const MOBILE_BREAKPOINT = 768;

@@ -70,7 +70,6 @@ export function useSchedule() {
 
   const handleAccessToken = useCallback(
     async token => {
-      if (busyRef.current) return;
       busyRef.current = true;
       setBusyAction('auth');
       setStatus({ message: 'Loading scheduled videos…', isError: false, link: null });
@@ -110,16 +109,26 @@ export function useSchedule() {
       return;
     }
 
-    requestAccessToken({
+    busyRef.current = true;
+    setBusyAction('auth');
+
+    const started = requestAccessToken({
       clientId: CLIENT_ID,
       prompt: 'select_account',
       onToken: token => {
         void handleAccessToken(token);
       },
       onError: message => {
+        busyRef.current = false;
+        setBusyAction(null);
         setStatus({ message, isError: true, link: null });
       }
     });
+
+    if (!started) {
+      busyRef.current = false;
+      setBusyAction(null);
+    }
   }, [handleAccessToken]);
 
   const handleRefresh = useCallback(async () => {
