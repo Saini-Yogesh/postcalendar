@@ -32,7 +32,7 @@ export function HelpPage() {
                 </td>
                 <td data-label="Whose side">App owner</td>
                 <td data-label="What to do">
-                  Verification is not complete. Continue only if you trust the app
+                  Verification is not complete. <a href="#unverified-app">See step-by-step guide</a>
                 </td>
               </tr>
               <tr>
@@ -88,6 +88,45 @@ export function HelpPage() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section id="unverified-app" className="policy-section">
+        <h2>How to sign in past &ldquo;Google hasn&rsquo;t verified this app&rdquo;</h2>
+        <p>
+          PostCalendar is currently awaiting Google OAuth verification. Until Google completes that
+          review, you will see a warning screen after choosing your Google account.
+        </p>
+        <ol>
+          <li>Choose the Google account associated with your YouTube channel.</li>
+          <li>
+            When <strong>&ldquo;Google hasn&rsquo;t verified this app&rdquo;</strong> appears, do
+            not click <strong>Back to safety</strong> if you want to continue. Click the underlined{' '}
+            <strong>Go to PostCalendar (unsafe)</strong> link inside the red box (highlighted in
+            yellow below).
+          </li>
+          <li>
+            On the next screen, review the single read-only permission (
+            <code>youtube.readonly</code>) and click <strong>Continue</strong>.
+          </li>
+        </ol>
+        <figure className="help-figure">
+          <img
+            src="/unverified-app-guide.png"
+            width="741"
+            height="552"
+            alt="Google unverified app warning dialog with a yellow highlight box around the Go to PostCalendar (unsafe) link"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            Click the highlighted <strong>Go to PostCalendar (unsafe)</strong> link to continue to
+            the read-only permission screen.
+          </figcaption>
+        </figure>
+        <p>
+          PostCalendar only requests read-only access to view your scheduled videos and runs
+          entirely in your browser. See the <a href="/privacy">Privacy Policy</a> for full details.
+        </p>
       </section>
 
       <section id="daily-limit" className="policy-section">

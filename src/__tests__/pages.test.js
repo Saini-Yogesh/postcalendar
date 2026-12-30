@@ -29,6 +29,9 @@ describe('prerendered pages', () => {
 
     const help = renderPage('help');
     expect(help).toContain('<h1>Sign-in Help</h1>');
+    expect(help).toContain('id="unverified-app"');
+    expect(help).toContain('href="#unverified-app"');
+    expect(help).toContain('unverified-app-guide.png');
     expect(help).toContain('id="daily-limit"');
     expect(help).toContain('href="#daily-limit"');
     expect(help).not.toContain('.html"');
@@ -41,6 +44,7 @@ describe('prerendered pages', () => {
     expect(faq).toContain('Troubleshooting');
     expect(faq).toContain('href="/privacy"');
     expect(faq).toContain('href="/help"');
+    expect(faq).toContain('href="/help#unverified-app"');
     expect(faq).not.toContain('.html"');
 
     const notFound = renderPage('404');

@@ -113,6 +113,15 @@ export function FaqPage() {
         <h2>Troubleshooting</h2>
 
         <details className="faq-item">
+          <summary>Why do I see &ldquo;Google hasn&rsquo;t verified this app&rdquo;?</summary>
+          <p>
+            PostCalendar is waiting for Google OAuth verification. Until that review is complete,
+            you can still sign in using the highlighted link on the warning screen.{' '}
+            <a href="/help#unverified-app">See the step-by-step sign-in guide</a>.
+          </p>
+        </details>
+
+        <details className="faq-item">
           <summary>What if I have a sign-in problem?</summary>
           <p>
             Check the <a href="/help">Sign-in help</a> page for plain-English explanations of popup,

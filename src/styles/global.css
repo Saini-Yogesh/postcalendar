@@ -180,7 +180,6 @@ body.app-body {
 
 .home-intro a {
   color: var(--link);
-  white-space: nowrap;
 }
 
 button {
@@ -485,6 +484,28 @@ a:focus-visible,
 .policy-section ol {
   margin: 6px 0;
   padding-left: 22px;
+}
+
+.help-figure {
+  margin: 14px 0;
+  padding: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.help-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) - 2px);
+}
+
+.help-figure figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-muted);
 }
 
 .faq-item {
