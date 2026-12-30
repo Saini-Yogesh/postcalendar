@@ -18,6 +18,9 @@ describe('prerendered pages', () => {
     const privacy = renderPage('privacy');
     expect(privacy).toContain('<h1>Privacy Policy</h1>');
     expect(privacy).toContain('youtube.readonly');
+    expect(privacy).toContain('Limited Use requirements');
+    expect(privacy).toContain('<h2>Data protection</h2>');
+    expect(privacy).toContain('<h2>Retention and deletion</h2>');
     expect(privacy).toContain('href="/"');
     expect(privacy).toContain('href="/faq"');
     expect(privacy).toContain('href="/privacy"');

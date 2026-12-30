@@ -4,7 +4,7 @@ export function PrivacyPage() {
   return (
     <PageLayout>
       <h1>Privacy Policy</h1>
-      <p className="policy-updated">Last updated: December 29, 2026</p>
+      <p className="policy-updated">Last updated: December 30, 2026</p>
 
       <section className="policy-section">
         <h2>What this app reads</h2>
@@ -92,6 +92,31 @@ export function PrivacyPage() {
             Google API Services User Data Policy
           </a>
           , including the Limited Use requirements.
+        </p>
+      </section>
+
+      <section className="policy-section">
+        <h2>Data protection</h2>
+        <p>
+          Connections to PostCalendar and Google use HTTPS/TLS. Access tokens are kept in memory
+          only. A Content Security Policy limits which scripts and services the page can use.
+        </p>
+      </section>
+
+      <section className="policy-section">
+        <h2>Retention and deletion</h2>
+        <p>
+          We keep no Google user data on any server. Scheduled video details stay in this browser
+          tab&apos;s <code>sessionStorage</code> until you sign out or close the tab. Click{' '}
+          <strong>Sign out</strong> or close the tab to delete them. You can remove access from your{' '}
+          <a
+            href="https://myaccount.google.com/connections"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Account connections
+          </a>{' '}
+          page.
         </p>
       </section>
 
