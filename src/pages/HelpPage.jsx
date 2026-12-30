@@ -100,7 +100,8 @@ export function HelpPage() {
           <li>Choose the Google account associated with your YouTube channel.</li>
           <li>
             When <strong>&ldquo;Google hasn&rsquo;t verified this app&rdquo;</strong> appears, do
-            not click <strong>Back to safety</strong> if you want to continue. Click the underlined{' '}
+            not click <strong>Back to safety</strong> if you want to continue. If you don&rsquo;t
+            see the red box yet, click <strong>Advanced</strong> first. Then click the underlined{' '}
             <strong>Go to PostCalendar (unsafe)</strong> link inside the red box (highlighted in
             yellow below).
           </li>
