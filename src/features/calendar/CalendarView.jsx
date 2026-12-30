@@ -16,24 +16,36 @@ const EventModal = lazy(() =>
 
 const PLUGINS = [dayGridPlugin, timeGridPlugin, listPlugin];
 const VIEWS = {
+  dayGridFiveWeek: {
+    type: 'dayGrid',
+    duration: { weeks: 5 },
+    dateIncrement: { weeks: 5 },
+    dateAlignment: 'week',
+    buttonText: 'Month'
+  },
   timeGridWeek: {
     type: 'timeGrid',
     duration: { days: 7 },
+    dateIncrement: { days: 7 },
     buttonText: 'Week'
   },
   timeGridThreeDay: {
     type: 'timeGrid',
     duration: { days: 3 },
+    dateIncrement: { days: 3 },
     buttonText: '3 Days'
+  },
+  listMonth: {
+    type: 'list',
+    duration: { months: 1 },
+    dateIncrement: { months: 1 },
+    buttonText: 'List'
   }
 };
 const BUTTON_TEXT = {
   prev: '',
   next: '',
-  today: 'Today',
-  month: 'Month',
-  week: 'Week',
-  list: 'List'
+  today: 'Today'
 };
 const BUTTON_HINTS = {
   prev: 'Previous',
@@ -46,8 +58,8 @@ function toolbarForViewport(mobile) {
     left: 'prev,next today',
     center: 'title',
     right: mobile
-      ? 'dayGridMonth,timeGridThreeDay,listMonth'
-      : 'dayGridMonth,timeGridWeek,listMonth'
+      ? 'dayGridFiveWeek,timeGridThreeDay,listMonth'
+      : 'dayGridFiveWeek,timeGridWeek,listMonth'
   };
 }
 
@@ -157,6 +169,17 @@ export function CalendarView({ events, onSignIn, active = true }) {
       const tooltipText = channelTitle ? `${videoTitle} — ${channelTitle}` : videoTitle;
 
       info.el.setAttribute('aria-label', tooltipText);
+      if (props.isSample === true) {
+        info.el.setAttribute('role', 'button');
+        info.el.setAttribute('tabindex', '0');
+        info.el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            hideTooltip();
+            setSelectedEvent(info.event);
+          }
+        });
+      }
       info.el.addEventListener('mouseenter', () =>
         setTooltip({ target: info.el, text: tooltipText })
       );
@@ -216,6 +239,7 @@ export function CalendarView({ events, onSignIn, active = true }) {
         slotMinTime="00:00:00"
         slotMaxTime="24:00:00"
         defaultTimedEventDuration="00:30"
+        nextDayThreshold="01:00:00"
         slotEventOverlap={false}
         slotLabelFormat={TIME_FORMAT}
         eventTimeFormat={TIME_FORMAT}

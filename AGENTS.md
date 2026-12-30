@@ -2,7 +2,7 @@ Read this first, then open only the files your task needs. If this file disagree
 
 # PostCalendar — Agent Context
 
-Client-only calendar showing upcoming scheduled YouTube videos across multiple channels in Month, rolling 7-day Week (3-day below `768px`), and List views. Clicking a real video opens it in YouTube Studio; signed-out visitors see future-only sample data.
+Client-only calendar showing upcoming scheduled YouTube videos across multiple channels in rolling 5-week Month (`dayGridFiveWeek`, starting at the current week), rolling 7-day Week (3-day below `768px`, starting today), and List views. Clicking a real video opens it in YouTube Studio; signed-out visitors see future-only sample data.
 
 - **Live URL:** `https://www.postcalendar.online`
 - **Stack:** React 18, Vite 6, JavaScript (no TypeScript), CSS Modules + `src/styles/global.css`, `@fullcalendar/react` `6.1.15`, ESLint 9, Prettier 3, Vitest 5, Playwright. No backend, no router library.

@@ -14,7 +14,7 @@ See upcoming scheduled YouTube videos across multiple channels in one client-sid
 
 - **Multi-channel Google Sign-In:** Read-only OAuth (`youtube.readonly`) with **Add another channel**.
 - **Scheduled videos only:** Filters to future `publishAt` timestamps with pagination support.
-- **Month, week, and list views:** Powered by `@fullcalendar/react` with a rolling 7-day planner starting today (3-day view on phones), AM/PM times, red current-time indicator, relative time badges in List view, and hover/focus tooltips.
+- **Month, week, and list views:** Powered by `@fullcalendar/react` with a rolling 5-week Month view starting at the current week (`dayGridFiveWeek`), rolling 7-day planner starting today (3-day view on phones), clean Prev/Next/Today navigation, AM/PM times, red current-time indicator, relative time badges in List view, and hover/focus tooltips.
 - **Automatic sample preview:** Shows future-only sample videos across two placeholder channels when signed out (no API calls, no storage, no Studio redirects). Signing in replaces sample data with your real schedule.
 - **Light & dark theme:** Follows system preference by default, applies before first paint, toggles with inline SVG icons, and saves preference in `localStorage`.
 - **Session restore & Refresh:** Restores real events from `sessionStorage` per tab; **Refresh** preserves existing events on error.

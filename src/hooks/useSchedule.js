@@ -180,7 +180,7 @@ export function useSchedule() {
           busyRef.current = false;
           setBusyAction(null);
           setStatus({
-            message: 'Sign-in was cancelled. Click Sign in with Google to try again.',
+            message: 'Sign-in was cancelled. Please try again.',
             isError: true,
             link: null
           });
@@ -300,7 +300,6 @@ export function useSchedule() {
   }, [abortInFlight, showError]);
 
   const handleSignOut = useCallback(() => {
-    if (busyRef.current && busyAction !== 'auth' && busyAction !== 'refresh') return;
     sessionGenRef.current += 1;
     clearPopupWatch();
     abortInFlight();
@@ -316,7 +315,7 @@ export function useSchedule() {
       isError: false,
       link: null
     });
-  }, [abortInFlight, busyAction, clearPopupWatch]);
+  }, [abortInFlight, clearPopupWatch]);
 
   const hasChannels = channels.length > 0;
   const hasRefreshToken = useMemo(

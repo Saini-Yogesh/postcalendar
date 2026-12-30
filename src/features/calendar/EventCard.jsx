@@ -32,7 +32,11 @@ export function EventCard({ eventInfo }) {
   const studioUrl =
     isList && !isSample && isAllowedStudioUrl(eventInfo.event.url) ? eventInfo.event.url : '';
 
-  const viewClass = isList ? styles.list : viewType === 'dayGridMonth' ? styles.month : styles.week;
+  const viewClass = isList
+    ? styles.list
+    : viewType === 'dayGridFiveWeek'
+      ? styles.month
+      : styles.week;
   const cue = isList ? formatRelativeCue(eventInfo.event.start) : '';
 
   const content = (
