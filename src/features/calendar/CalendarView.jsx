@@ -63,13 +63,6 @@ function toolbarForViewport(mobile) {
   };
 }
 
-function isTouchLayout() {
-  return (
-    window.innerWidth < MOBILE_BREAKPOINT ||
-    Boolean(window.matchMedia?.('(pointer: coarse)').matches)
-  );
-}
-
 function applyToolbarIcons(container) {
   if (!container) return;
   const items = [
@@ -209,17 +202,12 @@ export function CalendarView({ events, onSignIn, active = true }) {
     (info) => {
       info.jsEvent.preventDefault();
       hideTooltip();
-      if (info.event.extendedProps?.isSample === true) {
-        setSelectedEvent(info.event);
-        return;
-      }
-      if (info.view.type !== 'listMonth' && isTouchLayout()) {
-        setSelectedEvent(info.event);
-        return;
-      }
-      if (isAllowedStudioUrl(info.event.url)) {
+      const isSample = info.event.extendedProps?.isSample === true;
+      if (!isSample && isAllowedStudioUrl(info.event.url)) {
         window.open(info.event.url, '_blank', 'noopener,noreferrer');
+        return;
       }
+      setSelectedEvent(info.event);
     },
     [hideTooltip]
   );

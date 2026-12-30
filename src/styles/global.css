@@ -718,8 +718,68 @@ a:focus-visible,
   height: 100%;
 }
 
+.fc .fc-list-table {
+  width: 100%;
+  border-style: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: auto;
+}
+
+.fc .fc-list-table thead {
+  display: none;
+}
+
+.fc .fc-list-table tr > * {
+  border-left: 0;
+  border-right: 0;
+}
+
+.fc .fc-list-table th {
+  padding: 0;
+}
+
+.fc .fc-list-day-cushion,
+.fc .fc-list-table td {
+  padding: 8px 14px;
+}
+
+.fc .fc-list-day-cushion::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+.fc .fc-list-day-text {
+  float: left;
+}
+
+.fc .fc-list-day-side-text {
+  float: right;
+}
+
+.fc .fc-list-event-graphic,
+.fc .fc-list-event-time {
+  width: 1px;
+  white-space: nowrap;
+}
+
+.fc .fc-list-event-graphic {
+  padding-right: 0;
+}
+
+.fc .fc-list-event-title {
+  width: 100%;
+}
+
 .fc .fc-list-event {
   transition: box-shadow 0.12s ease;
+}
+
+.fc .fc-list-event::before,
+.fc .fc-list-event::after {
+  content: none !important;
+  display: none !important;
 }
 
 .fc .fc-list-event td {
