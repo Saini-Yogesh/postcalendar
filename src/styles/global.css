@@ -530,13 +530,34 @@ a:focus-visible,
 }
 
 .faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   padding: 12px 14px;
   font-size: 15px;
   font-weight: 600;
   color: var(--text);
   cursor: pointer;
-  list-style-position: outside;
+  list-style: none;
   transition: background-color 0.14s ease;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '+';
+  flex-shrink: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text-muted);
+}
+
+.faq-item[open] summary::after {
+  content: '\2212';
 }
 
 .faq-item summary:hover {
@@ -551,6 +572,10 @@ a:focus-visible,
 .faq-item[open] summary {
   background: var(--surface);
   border-bottom: 1px solid var(--border-subtle);
+}
+
+.faq-item .help-figure {
+  margin: 10px 14px;
 }
 
 .faq-item p,

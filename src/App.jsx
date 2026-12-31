@@ -96,8 +96,8 @@ export function App() {
             <p className="home-intro">
               PostCalendar shows upcoming <b>scheduled YouTube videos</b> from your channels in one
               calendar. Access is read-only — it cannot upload, edit, or delete videos.{' '}
-              <a href="/privacy">Privacy Policy</a> ·{' '}
-              <a href="/help#unverified-app">Seeing a Google warning? How to sign in</a>
+              <a href="/privacy">Privacy Policy</a>
+              {/* <a href="/help#unverified-app">Seeing a Google warning? How to sign in</a> */}
             </p>
           ) : null}
           {schedule.showEmptyState ? <EmptyState /> : null}
