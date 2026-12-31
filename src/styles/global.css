@@ -32,6 +32,9 @@
   --backdrop: rgba(15, 15, 15, 0.45);
   --thumb-bg: #e5e5e5;
   --channel-default: #6d6fe8;
+  --intro-bg: rgba(109, 111, 232, 0.1);
+  --intro-accent: #4f46e5;
+  --intro-border: rgba(109, 111, 232, 0.28);
   --scrollbar-thumb: #c1c1c1;
   --scrollbar-thumb-hover: #9e9e9e;
 
@@ -88,6 +91,9 @@
   --backdrop: rgba(0, 0, 0, 0.65);
   --thumb-bg: #3f3f3f;
   --channel-default: #7d7ff0;
+  --intro-bg: rgba(125, 127, 240, 0.14);
+  --intro-accent: #9fa2ff;
+  --intro-border: rgba(125, 127, 240, 0.32);
   --scrollbar-thumb: #4f4f4f;
   --scrollbar-thumb-hover: #6b6b6b;
 
@@ -169,13 +175,20 @@ body.app-body {
 .home-intro {
   margin: 0 0 8px;
   padding: 6px 10px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--intro-border);
+  border-left: 4px solid var(--intro-accent);
   border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--text-muted);
+  background: var(--intro-bg);
+  color: var(--text);
   font-size: 12.5px;
   line-height: 1.4;
   flex-shrink: 0;
+}
+
+.home-intro b,
+.home-intro strong {
+  color: var(--intro-accent);
+  font-weight: 700;
 }
 
 .home-intro a {
