@@ -10,6 +10,7 @@ import { AboutPage } from './pages/AboutPage.jsx';
 import { FaqPage } from './pages/FaqPage.jsx';
 import { HelpPage } from './pages/HelpPage.jsx';
 import { PrivacyPage } from './pages/PrivacyPage.jsx';
+import { TermsPage } from './pages/TermsPage.jsx';
 import { applyDocumentMeta, normalizePath, shouldInterceptLinkClick } from './utils/navigation.js';
 
 function scrollForLocation(hash) {
@@ -93,7 +94,7 @@ export function App() {
         <main className="app-main">
           {schedule.sampleMode ? (
             <p className="home-intro">
-              PostCalendar shows upcoming scheduled YouTube videos from your channels in one
+              PostCalendar shows upcoming <b>scheduled YouTube videos</b> from your channels in one
               calendar. Access is read-only — it cannot upload, edit, or delete videos.{' '}
               <a href="/privacy">Privacy Policy</a> ·{' '}
               <a href="/help#unverified-app">Seeing a Google warning? How to sign in</a>
@@ -106,6 +107,7 @@ export function App() {
       </div>
       {route === '/about' ? <AboutPage /> : null}
       {route === '/privacy' ? <PrivacyPage /> : null}
+      {route === '/terms' ? <TermsPage /> : null}
       {route === '/help' ? <HelpPage /> : null}
       {route === '/faq' ? <FaqPage /> : null}
     </ThemeContext.Provider>

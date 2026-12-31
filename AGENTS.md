@@ -26,11 +26,11 @@ Requires Node.js `>=20`. Env variable: `VITE_GOOGLE_CLIENT_ID` (public Web Clien
 
 - `index.html` — Sole source HTML file (SEO tags, GSC verification, `theme-init.js`, Google GSI, `<noscript>` intro).
 - `public/` — Static assets copied verbatim to `dist/`: `favicon.png` (512×512), `favicon-120.png` (120×120), `favicon-48.png` (48×48 header icon), `og-image.png` (1200×630), `robots.txt`, `sitemap.xml`, `theme-init.js`.
-- `scripts/prerender.mjs` — Build-time SSR script writing `dist/about.html`, `privacy.html`, `help.html`, `faq.html`, and `404.html` from built `dist/index.html`.
+- `scripts/prerender.mjs` — Build-time SSR script writing `dist/about.html`, `privacy.html`, `terms.html`, `help.html`, `faq.html`, and `404.html` from built `dist/index.html`.
 - `src/pages/main.jsx` — Browser entry mounting `<App />` via `createRoot`.
 - `src/entry-prerender.jsx` — Node SSR entry exporting `renderPage(name)` for prerendering.
 - `src/App.jsx` — Root app: History API routing, persistent mounted home view (`hidden`), `ThemeContext`.
-- `src/pages/` — `AboutPage.jsx`, `PrivacyPage.jsx`, `HelpPage.jsx`, `FaqPage.jsx`, `NotFoundPage.jsx` (all share `PageLayout`).
+- `src/pages/` — `AboutPage.jsx`, `PrivacyPage.jsx`, `TermsPage.jsx`, `HelpPage.jsx`, `FaqPage.jsx`, `NotFoundPage.jsx` (all share `PageLayout`).
 - `src/components/` — `Header.jsx`, `Footer.jsx`, `PageLayout.jsx`, `StatusPill.jsx`, `EmptyState.jsx`, `ErrorBoundary.jsx`, `Icons.jsx`.
 - `src/features/auth/AuthButtons.jsx` — Sign in / Add another channel, Refresh, Sign out buttons with `.btn-spinner`.
 - `src/features/calendar/` — `CalendarView.jsx` (FullCalendar + lazy `EventModal`), `EventCard.jsx`, `EventModal.jsx`, `Tooltip.jsx`.
@@ -51,7 +51,7 @@ Requires Node.js `>=20`. Env variable: `VITE_GOOGLE_CLIENT_ID` (public Web Clien
 
 ## How it works
 
-- **Routing:** No router library. `App.jsx` manages `route` via `src/utils/navigation.js`, intercepts plain left clicks on same-origin `/`, `/about`, `/privacy`, `/help`, `/faq`, updates `history.pushState`, document meta, `body.app-body`, and scroll position. Calendar stays mounted in `<div className="home-view" hidden={!isHome}>`; `CalendarView` calls `api.updateSize()` when shown again.
+- **Routing:** No router library. `App.jsx` manages `route` via `src/utils/navigation.js`, intercepts plain left clicks on same-origin `/`, `/about`, `/privacy`, `/terms`, `/help`, `/faq`, updates `history.pushState`, document meta, `body.app-body`, and scroll position. Calendar stays mounted in `<div className="home-view" hidden={!isHome}>`; `CalendarView` calls `api.updateSize()` when shown again.
 - **Prerendering:** `App` and text pages bundle together (`EventModal` stays lazy-loaded). `scripts/prerender.mjs` injects SSR HTML from `src/entry-prerender.jsx` into `dist/index.html`, removes JSON-LD and `<noscript>`, keeps the Google GSI `<script>`, and emits clean-URL HTML files plus `404.html` (`noindex`).
 - **State:** `useSchedule` owns channels, sample mode, status, and busy state (`channelsRef` keeps side effects outside React state updaters). `useTheme` + `ThemeContext` sync `data-theme` across all headers.
 - **Auth & tokens:** `authService.js` wraps Google Identity Services `initTokenClient` with `latestOnToken`/`latestOnError` refs and `cancelPendingAuth()`. `useSchedule` adds a window-focus settle timer and `sessionGenRef` / `AbortController` guards so popup closes without callback never lock buttons and late callbacks/fetches after Sign out are ignored.

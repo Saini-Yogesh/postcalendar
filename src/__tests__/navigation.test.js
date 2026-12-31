@@ -33,6 +33,9 @@ describe('navigation utils', () => {
     expect(normalizePath('/privacy')).toBe('/privacy');
     expect(normalizePath('/privacy/')).toBe('/privacy');
     expect(normalizePath('/privacy.html')).toBe('/privacy');
+    expect(normalizePath('/terms')).toBe('/terms');
+    expect(normalizePath('/terms/')).toBe('/terms');
+    expect(normalizePath('/terms.html')).toBe('/terms');
     expect(normalizePath('/help')).toBe('/help');
     expect(normalizePath('/help.html')).toBe('/help');
     expect(normalizePath('/faq')).toBe('/faq');
@@ -46,6 +49,8 @@ describe('navigation utils', () => {
     expect(getRouteMeta('/about').canonical).toBe('https://www.postcalendar.online/about');
     expect(getRouteMeta('/privacy').isHome).toBe(false);
     expect(getRouteMeta('/privacy').canonical).toBe('https://www.postcalendar.online/privacy');
+    expect(getRouteMeta('/terms').isHome).toBe(false);
+    expect(getRouteMeta('/terms').canonical).toBe('https://www.postcalendar.online/terms');
     expect(getRouteMeta('/help').canonical).toBe('https://www.postcalendar.online/help');
     expect(getRouteMeta('/faq').canonical).toBe('https://www.postcalendar.online/faq');
   });

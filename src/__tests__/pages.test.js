@@ -21,11 +21,34 @@ describe('prerendered pages', () => {
     expect(privacy).toContain('Limited Use requirements');
     expect(privacy).toContain('<h2>Data protection</h2>');
     expect(privacy).toContain('<h2>Retention and deletion</h2>');
+    expect(privacy).toContain('YouTube API Services');
+    expect(privacy).toContain('https://policies.google.com/privacy');
     expect(privacy).toContain('href="/"');
     expect(privacy).toContain('href="/faq"');
     expect(privacy).toContain('href="/privacy"');
+    expect(privacy).toContain('href="/terms"');
     expect(privacy).toContain('href="/help"');
+    expect(privacy).toContain('>Privacy</a>');
+    expect(privacy).toContain('>Terms</a>');
     expect(privacy).not.toContain('.html"');
+
+    const footerMatch = privacy.match(/<footer[^>]*>[\s\S]*?<\/footer>/);
+    expect(footerMatch).not.toBeNull();
+    expect(footerMatch[0]).not.toContain('youtube.com/t/terms');
+    expect(footerMatch[0]).not.toContain('policies.google.com/privacy');
+
+    const terms = renderPage('terms');
+    expect(terms).toContain('<h1>Terms of Service</h1>');
+    expect(terms).toContain('youtube.readonly');
+    expect(terms).toContain('agree to be bound by the');
+    expect(terms).toContain('https://www.youtube.com/t/terms');
+    expect(terms).toContain('workwithyogeshsaini@gmail.com');
+    expect(terms).toContain('Acceptable use');
+    expect(terms).toContain('No warranty');
+    expect(terms).toContain('Limits of liability');
+    expect(terms).toContain('href="/privacy"');
+    expect(terms).toContain('href="/terms"');
+    expect(terms).not.toContain('.html"');
 
     const help = renderPage('help');
     expect(help).toContain('<h1>Sign-in Help</h1>');

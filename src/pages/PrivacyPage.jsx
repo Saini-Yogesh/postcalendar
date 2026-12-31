@@ -142,11 +142,12 @@ export function PrivacyPage() {
       <section className="policy-section">
         <h2>Third-party policies</h2>
         <p>
-          By using PostCalendar, you also agree to the{' '}
+          PostCalendar uses YouTube API Services. By using PostCalendar, you agree to be bound by
+          the{' '}
           <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">
             YouTube Terms of Service
-          </a>
-          . Learn how Google handles your data in the{' '}
+          </a>{' '}
+          and our <a href="/terms">Terms of Service</a>. Learn how Google handles your data in the{' '}
           <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
             Google Privacy Policy
           </a>
